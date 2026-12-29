@@ -1238,7 +1238,7 @@ const [land,ramps]=[[[[147.6483, -43.09209], [147.64752, -43.09122], [147.64664,
 let audio,mute=false
 function tone(h,l=.1){if(mute)return;try{audio??=new AudioContext;let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=h;o.type='triangle';g.gain.setValueAtTime(.13,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+l);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+l)}catch{}}
 const fresh=()=>({avatar:-1,playerName:'',daveUsed:0,cold:0,earned:0,collected:[],best:{},lastRamp:-1,answered:[],done:[],seen:[],caught:{},records:{},fines:0,trips:0,help:0,peterRamp82:false,offerOffset100:0,localFines100:0,freeFines100:0,snakeFuel90:false,salvage92:{},rescues110:{}});let stats=fresh(),saved=true
-try{let old=JSON.parse(localStorage.saltyStage81||'null');if(old){for(let k of [...Object.keys(stats),'passed','wreck','ferry','extras','fuel','finePoints','achievements81','tripBest81','penaltyKeys81','sailed','ferryFuel81','light180','satelliteVisit1710'])if(k in old)stats[k]=old[k]}else{let prior=JSON.parse(localStorage.saltyStage2||'{}');for(let k of ['avatar','playerName','passed'])if(k in prior)stats[k]=prior[k]}}catch{}
+try{let old=JSON.parse(localStorage.saltyStage81||'null');if(old){for(let k of [...Object.keys(stats),'passed','wreck','ferry','extras','fuel','finePoints','achievements81','tripBest81','penaltyKeys81','sailed','ferryFuel81','light180','satelliteVisit1710','kept230'])if(k in old)stats[k]=old[k]}else{let prior=JSON.parse(localStorage.saltyStage2||'{}');for(let k of ['avatar','playerName','passed'])if(k in prior)stats[k]=prior[k]}}catch{}
 const seenQ=id=>stats.answered.includes(id)
 function rememberQ(id){if(!seenQ(id)){stats.answered.push(id);save()}}
 function unused(pool){let options=pool.filter(q=>!seenQ(q[1]));return options.length?pick(options):null}
@@ -1625,7 +1625,7 @@ function loadout(){
  if(job[3]===19)need.push(14);if(job[3]===20)need.push(15);
  kitClass37=-1;pack=new Set();
  pop(mi===23?'Explore mode • Safety kit':job[0]+' • Safety kit',
- '<div class="kitRoute37"><div><small>Departure</small><b>'+ramps[ri][0]+'</b></div><div><small>Destination</small><b>'+(mi===24?'Kingston drop → North West Bay':route192(mi)||planned26===6?trails26[index192(mi)].name:mi===23?'Open waters':mi===44?'Port Cygnet • moored wooden yacht':sites[spot][0])+'</b></div></div><small>'+boats[bi][0]+' · Departure '+missionTimeText79(mi)+' · '+(mi===23&&planned26<0?'At ramp':'Minimum for route')+' — '+waterNames[water]+'</small>'+rangeNote()+'<h3>Choose your safety kit</h3><div class="waterKitGrid37">'+[0,1,2].map(kitCard37).join('')+'</div><p class="kitCommon37"><b>Included with every kit:</b> measuring gauges and an abalone licence. Confirm your rock lobster ring licence before setting a ring. Catch limits, seasons and location restrictions still apply.</p><p id="packed" role="status" aria-live="polite"></p><div class="row kitActions37"><button type="button" id="kitLaunch710" class="cta" disabled onclick="launch()">Launch from '+ramps[ri][0]+' →</button>'+btn('Back','d.close()')+'</div><small>Game equipment model for the selected boat. <a href="https://mast.tas.gov.au/recreational-boating/safety-equipment/safety-equipment-checklist/" target="_blank" rel="noopener">MAST equipment checklist</a> · Not a real-world launch clearance.</small>','AT THE RAMP');
+ '<div class="kitRoute37"><div><small>Departure</small><b>'+ramps[ri][0]+'</b></div><div><small>Destination</small><b>'+(mi===24?'Kingston drop → North West Bay':route192(mi)||planned26===6?trails26[index192(mi)].name:mi===23?'Open waters':mi===44?'Port Cygnet • moored wooden yacht':sites[spot][0])+'</b></div></div><small>'+boats[bi][0]+' · Departure '+missionTimeText79(mi)+' · '+(mi===23&&planned26<0?'At ramp':'Minimum for route')+' — '+waterNames[water]+'</small>'+rangeNote()+'<h3>Choose your safety kit</h3><div class="waterKitGrid37">'+[0,1,2].map(kitCard37).join('')+'</div><p class="kitCommon37"><b>Included with every kit:</b> measuring gauges and an abalone licence. Confirm your rock lobster ring licence before setting a ring. Missing gear at sea means a 200-point fine and a retry if inspected.</p><div id="kept230">'+keptPanel230()+'</div><p id="packed" role="status" aria-live="polite"></p><div class="row kitActions37"><button type="button" id="kitLaunch710" class="cta" disabled onclick="launch()">Launch from '+ramps[ri][0]+' →</button>'+btn('Back','d.close()')+'</div><small>Game equipment model for the selected boat. <a href="https://mast.tas.gov.au/recreational-boating/safety-equipment/safety-equipment-checklist/" target="_blank" rel="noopener">MAST equipment checklist</a> · Not a real-world launch clearance.</small>','AT THE RAMP');
  checkKit();
 }
 
@@ -1675,7 +1675,7 @@ function checkKit(){
 }
 
 function ruleDetails122(){pop('Boating & fishing reference',`<p>These limits and requirements are modelled for the game. For current advice, use the official links below. <button onclick="playerGuide122()">← Play guide</button></p><p>Southern Tasmania · December 2026 edition. Seasonal simulation uses the 2026 dates. One recreational fisher, one independent day per trip. No previous catch at home. Always check current notices, biotoxins, marine farms, licences and exact boundaries before going out.</p><table><tr><th>Species</th><th>Bag</th><th>Poss.</th><th>Min.</th></tr>${fish.map(([n,b,p,s],i)=>'<tr><td>'+n+'</td><td>'+b+'</td><td>'+p+'</td><td>'+(i==19?'F 105 / M 110 mm':s?s+(i==20?' mm':' cm'):b?'—':'Closed')+'</td></tr>').join('')}</table>
-<p><small>Bag per day • possession includes home • dash means no listed minimum. Marine waters only. Unlisted scalefish use 5/10. Fish measured nose to tail end, garfish from upper jaw. Arrow squid is Gould’s squid.</small></p>
+<p><small>Bag per local day • possession includes fish kept on earlier trips. Manage stored fish on the safety kit screen • dash means no listed minimum. Marine waters only. Unlisted scalefish use 5/10. Fish measured nose to tail end, garfish from upper jaw. Arrow squid is Gould’s squid.</small></p>
 <details open><summary>Closures and combined limits</summary>
 <p>No sand flathead in the south-eastern zone, including this map (zero on water, 10 on land). Land all flathead whole or retain intact frames with fillets. Tiger and sand share 20/30. White sharks are protected. Release accidental catches immediately. Never highgrade.</p>
 <p>The Derwent and D’Entrecasteaux Channel have shark refuges. No targeting, even to release, or taking sharks, rays or skates except elephantfish. No set lines or auxiliary fishing gear. Lawful catch can transit. The chart uses approximate shark refuge boundaries, including Frederick Henry Bay. Dashed pink lines mark the entrances. Shaded red circles mark the two no-fishing reserves. Tinderbox and Ninepin Point reserves prohibit fishing and setting gear. Squid and calamari closed here 15 Oct–14 Nov inclusive in 2026. Southern garfish closed 15 Nov–14 Dec inclusive in 2026. Future seasons can change.</p>
@@ -2087,7 +2087,8 @@ function workPosition(v){
 function leaseStep(p=currentBoat3()){
  if(!scoring81())return;
  let site=leaseAt(p)
- if(site!==insideLease&&site>=0){
+ if(site!==insideLease&&site>=0&&serviceTime-(trip81.leases230.get(site)??-Infinity)>=30){
+ trip81.leases230.set(site,serviceTime);
  if(!strikes)leaseStarted=serviceTime;strikes++;leaseNotice=performance.now()+2600;tone(170,.16)
  recordViolation89('Fish farm crossing','Inside the marker buoys at farm '+(site+1),100);
  }
@@ -2121,7 +2122,7 @@ function stoppedByCutter(){
  if(!scoring81()||moored40||d.open||active||daveStage||rescueBusy110()||trip81.failedSafety136)return false;
  const p=currentBoat3();
  for(const v of crews){
-  if(!v.lane156)continue;
+  if(v[0]!=='Marine Police'||!v.lane156)continue;
   const q=workPosition(v),range=worldGap111(p,q);
   if(range>65){v.met156=false;continue}
   if(v.met156||range>30)continue;
@@ -2490,6 +2491,107 @@ function lookoutArt(c,X,Y,label){
  c.restore()
 }
 
+// Day trips use the same dawn and dusk boundaries as the dashboard clock.
+const daylight231=()=>lightMode35===0||lightMode35===1;
+const dayBoats231=new Set(['Spirit of Hobart','Lady Nelson','Sloop','Ketch','Sailing catamaran','Sailing dinghy','Day cruiser','Jet ski']);
+let beach231=null;
+function shifts231(){
+ if(training78||!trip81||!live||readOnly)return;
+ const day=daylight231();
+ if(trip81.day231===day)return;
+ trip81.day231=day;
+ if(!day){
+  trip81.off231=[];
+  for(const list of [traffic,locals])for(let i=list.length-1;i>=0;i--){
+   const v=list[i];
+   if(v.sos||v.mission81||v.docked91||!(dayBoats231.has(v.type)||v.kind==='kayak'))continue;
+   list.splice(i,1);v.off231=true;
+   if(!v.jet231)trip81.off231.push(v)
+  }
+  return
+ }
+ const set=seaBodies143();
+ for(const v of trip81.off231||[]){
+  const line=v.line||[],j=v.j||0;
+  for(let i=0;i<line.length;i++){
+   v.j=(Math.floor(j)+i)%line.length;
+   const p=entityPose3(v),b=npcBody111(v,v,p);
+   if(worldGap111(p,currentBoat3())<100||blocked143(b)||conflict143(b,p,b.a,set,6))continue;
+   Object.assign(v,{x:p.x,y:p.y,off231:false});(v.kind==='kayak'?locals:traffic).push(v);set.set(v,b);break
+  }
+ }
+ trip81.off231=[];
+ launchSkis231(set)
+}
+// Surveyed offshore loops in chart units. Semi-axes in game metres.
+const loops231=[
+ [440.72573,290.87550,-.68037],[78.58761,591.05918,.35458],
+ [240.41016,358.77799,-2.60508],[279.54769,296.37391,-1.32589],
+ [305.41809,203.75710,-1.39173],[433.06397,148.00814,-.18572],
+ [278.94018,274.06974,1.97080,78,32]
+];
+const skiSpec231={mesh:'jetski231',L:3.35,B:1.28,rate:1,hull:0xf57b21};
+function skiPose231(v,t){
+ const [x,y,a,L=108,B=39]=v.loop231;
+ const p=localRampPoint40({x,y},a,B*Math.sin(t),L*Math.cos(t));
+ p.heading=a+Math.atan2(v.dir*B*Math.cos(t),-v.dir*L*Math.sin(t));return p
+}
+function clearSki231(p){
+ const r=rescue110;
+ if(r?.p&&['swimmer','shark'].includes(r.type)&&rescueActive110()&&worldGap111(p,r.p)<130)return false;
+ if(incident&&incidentMesh43(incident)==='sos swimmer'&&worldGap111(p,incident)<130)return false;
+ return !vulnerable230(p)
+}
+function launchSkis231(set,chance=.30){
+ let count=0;
+ const order=loops231.slice();for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ for(const loop of order){
+  if(count>=3||Math.random()>=chance)continue;
+  const v={jet231:true,type:'Jet ski',n:'Jet ski',loop231:loop,dir:pick([-1,1]),col:'#ff8927',phase231:Math.random()*TWO3,speed231:0};
+  for(let i=0;i<12;i++){
+   const p=skiPose231(v,v.phase231),b=npcBody111(v,v,p);
+   if(worldGap111(p,currentBoat3())>85&&clearSki231(p)&&!blocked143(b)&&!conflict143(b,p,p.heading,set,12)){
+    Object.assign(v,p);traffic.push(v);set.set(v,b);count++;break
+   }
+   v.phase231+=TWO3/12
+  }
+ }
+}
+function skiStep231(v,dt){
+ const t=v.phase231,[,,,L=108,B=39]=v.loop231,m=Math.hypot(L*Math.sin(t),B*Math.cos(t));
+ const speed=Math.min(v.speed231+dt*3,6+5*Math.abs(Math.sin(t))),next=t+v.dir*speed*dt/m;
+ const p=skiPose231(v,next),set=nearby143||seaBodies143(),b=npcBody111(v);b.p={x:v.x,y:v.y};
+ if(!clearSki231(p)||!trafficAllowed35(v,p,v)||sweep143(b,p,p.heading,set)){v.speed231=0;return}
+ Object.assign(v,p);v.phase231=next;v.speed231=speed;set.set(v,npcBody111(v))
+}
+function skiModel231(){
+ const g=new THREE.Group(),ink=0x172637,orange=0xff641b,white=0xf4f6e7,skin=0xc68b60;
+ hull91(g,3.3,1.22,.29,.23,ink,{bow:.26,waterline:0x101f2c});
+ oval3(g,0,.361,-.41,1.18,.44,2.19,orange);
+ rounded32(g,0,.42,.46,.52,.32,1.73,.145,ink);
+ oval3(g,0,.59,-.63,.78,.44,.97,white);
+ bar3(g,[0,.57,-.57],[0,1,-.45],.07,ink);
+ bar3(g,[-.43,1,-.45],[.43,1,-.45],.042,ink);
+ for(const k of [-1,1]){
+  bar3(g,[k*.25,.46,.11],[k*.31,.61,-.23],.102,ink);
+  bar3(g,[k*.31,.61,-.23],[k*.38,.3,.23],.085,ink);
+  bar3(g,[k*.22,1.1,-.15],[k*.33,.89,-.19],.073,ink);
+  bar3(g,[k*.33,.89,-.19],[k*.35,1,-.45],.055,skin);
+  bar3(g,[k*.56,.34,.77],[k*.55,.37,-.54],.036,orange)
+ }
+ rounded32(g,0,.86,-.035,.48,.64,.36,.11,0xffb318).rotation.x=-.34;
+ for(let y of [.79,.96])box3(g,0,y,-.035-(y-.86)*.34,.49,.055,.39,ink);
+ oval3(g,0,1.34,-.19,.345,.39,.35,skin);
+ oval3(g,0,1.45,-.2,.37,.22,.39,ink);box3(g,0,1.43,-.395,.29,.032,.17,ink);
+ compactCommercial91(g);
+ const foam=new THREE.Group();g.add(foam);foam.position.z=1.15;g.userData.foam231=foam;
+ for(let i=0;i<14;i++)for(let k of [-1,1]){
+  oval3(foam,k*(.24+i*.106),.017,i*.39,.24+i*.027,.11,.87,0xdaf6ed);
+  if(i<7)oval3(foam,k*.085*i,.16+.26*Math.sin(i*.51),i*.29,.24,.16,.35,white)
+ }
+ compactCommercial91(foam);return g
+}
+
 function sailFleet(dt){serviceTime+=dt;
  for(let log of drops)if(log.drift15&&dist(log,currentBoat3())>1.1){
   const p=log.drift15,t=serviceTime*.05+p.i;
@@ -2610,7 +2712,7 @@ function clearSky(){
 function airTick(dt){
  if(rescue110?.phase==='air'){flight=null;return}
  if(!flight&&!quiet35()&&serviceTime>=flyDue){
- let kind=!trip81?.plane15&&dist(boat,{x:286,y:179})<38&&Math.random()<.22?'float':['plane','heli'][flyIndex++%2]
+ let kind=daylight231()&&!trip81?.plane15&&dist(boat,{x:286,y:179})<38&&Math.random()<.22?'float':['plane','heli'][flyIndex++%2]
  if(kind==='float'&&trip81)trip81.plane15=true;
  flight={kind,age:0,dir:pick([-1,1]),height:.22+Math.random()*.42,origin:{...boat},site:kind==='float'?{x:285,y:179,heading:1.23,run:9}:null}
  }
@@ -2807,7 +2909,7 @@ function victory(){
  <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="cta" onclick="scores()">View full scorecard</button><button onclick="d.close();home()">Back to game page</button></div>`,'★ SALTY C-DOG / SERIES COMPLETE ★')
  ;[392,494,587,784].forEach((n,i)=>setTimeout(()=>tone(n,.3),i*125))
 }
-function launch(){if(!training78&&(![0,1,2].includes(kitClass37)||!pack?.size))return loadout();if(!canLaunch(ri)||dayCode!==localDay())return backToPlan();if(!allowed(mi))return home();resetRescue110();credit=deductions=0;trip81=newTrip81();bridgeLatch711=false;if(!unlocked(bi))return choose(bi);departure=ri;leftRamp=false;speedOffences=0;damage3=100;clearSky();pod=watched=null;coastMoves=watchSeconds=0;animals[2].spooked=false;coastPatrol=false;tank=capacity174();homeCost=waterCosts(ports[ri],2);pursuit=hazard=null;strikes=0;insideLease=-1;serviceTime=0;leaseNotice=0;shelteredChecked=false;fromSmooth=zones[id(ports[departure])]===0;stats.lastRamp=ri;salvage=false;d.close();readOnly=false;live=true;setBerth40();resetLaunch35();lightMode35=lightBucket79(training78?9:missionDeparture79(mi));highest=zones[id(boat)];elapsed=travel=casts=streak=helped=0;nextEvent=27+rand(20);events=0;trip81.patrolSelected89=!training78&&patrolDraw89();inspected=completed=false;landedFish=missionCatch=null;bag=[];catchNotices=[];logs=[];localSeen=[];incident=null;focus=-1;weather=pick(['Calm','Sea breeze','Light chop']);setupQuest();if(training78){tutorialLaunch78();return}spawnFleet();fillBay();missionSetup81();setupRescueJob110();newSecrets();start26();prepareLaunchTraffic35();placeFleet143();resetCraft36();createSea();if(engineOn36)engineStartSound42();log((playerName76()||'Skipper')+' departing '+boat.n+' at '+missionTimeText79(mi)+'. '+weather+'.');let rampQ=mi===23?null:fuelTalk[mi]||(stats.trips%3===0?unused(rampTalk):null);stats.trips++;save()
+function launch(){if(!training78&&(![0,1,2].includes(kitClass37)||!pack?.size))return loadout();if(!canLaunch(ri)||dayCode!==localDay())return backToPlan();if(!allowed(mi))return home();resetRescue110();credit=deductions=0;trip81=newTrip81();bridgeLatch711=false;if(!unlocked(bi))return choose(bi);departure=ri;leftRamp=false;speedOffences=0;damage3=100;clearSky();pod=watched=null;coastMoves=watchSeconds=0;animals[2].spooked=false;coastPatrol=false;tank=capacity174();homeCost=waterCosts(ports[ri],2);pursuit=hazard=null;strikes=0;insideLease=-1;serviceTime=0;leaseNotice=0;shelteredChecked=false;fromSmooth=zones[id(ports[departure])]===0;stats.lastRamp=ri;salvage=false;d.close();readOnly=false;live=true;setBerth40();resetLaunch35();lightMode35=lightBucket79(training78?9:missionDeparture79(mi));highest=zones[id(boat)];elapsed=travel=casts=streak=helped=0;nextEvent=27+rand(20);events=0;trip81.patrolSelected89=!training78&&patrolDraw89();inspected=completed=false;landedFish=missionCatch=null;bag=[];catchNotices=[];logs=[];localSeen=[];incident=null;focus=-1;weather=pick(['Calm','Sea breeze','Light chop']);setupQuest();if(training78){tutorialLaunch78();return}spawnFleet();fillBay();missionSetup81();setupRescueJob110();newSecrets();start26();prepareLaunchTraffic35();placeFleet143();shifts231();resetCraft36();createSea();if(engineOn36)engineStartSound42();log((playerName76()||'Skipper')+' departing '+boat.n+' at '+missionTimeText79(mi)+'. '+weather+'.');let rampQ=mi===23?null:fuelTalk[mi]||(stats.trips%3===0?unused(rampTalk):null);stats.trips++;save()
  const resume=()=>{if(rampQ&&!seenQ(rampQ[1]))quiz(rampQ,panel);else{d.close();panel()}};
  if(channelRampMeeting82())peterAtRamp82(resume);else resume()}
  // A single shoreside encounter on the first qualifying Channel mission.
@@ -2828,7 +2930,7 @@ function canRestock(){
 function updateGear(){
  if(!canRestock())return;
  let options=[1,2].filter(z=>z>kitClass37).map(z=>'<article><b>'+waterNames[z]+'</b><p>'+kitFor37(z).filter(i=>i!==14&&i!==15).map(i=>kit[i]).join(' · ')+'</p>'+go('Upgrade to '+waterNames[z],'addRampGear('+z+')')+'</article>').join('');
- pop('Upgrade safety kit','<p>On board: <b>'+waterNames[kitClass37]+'</b>. Choose a kit to take aboard.</p>'+options+btn('Back to chart','d.close()'),'AT THE RAMP • '+ports[departure].n);
+ pop('Upgrade safety kit','<p>On board: <b>'+waterNames[kitClass37]+'</b>. Choose a kit to take aboard. An earlier safety notice remains active if inspected.</p>'+options+btn('Back to chart','d.close()'),'AT THE RAMP • '+ports[departure].n);
 }
 function addRampGear(z){
  if(!canRestock()||![1,2].includes(z)||z<=kitClass37)return;
@@ -2994,7 +3096,7 @@ function patrol(end=false,crossing=false,cutter=false){
  if(!scoring81()||(cutter&&d.open)||trip81.inspection156||(!cutter&&!patrolEligible89()))return false;
  trip81.inspection156=true;
  pursuit=null;ending=end;trip81.patrolOffered89=true;
- pop('Marine Police',officer27()+'<p>“Marine Police calling '+skipperNameHTML710()+'. '+(end?'We are conducting a landing inspection at the ramp.':'Stop for a safety and catch inspection, please.')+'”</p>'+'<button onclick="inspect(false)" style="background:#ffc15b;color:#062435;font-weight:800;border:0">Stop for inspection</button>'+btn('Refuse inspection','inspect(true)'),'BLUE LIGHTS • PATROL');return true;
+ pop('Marine Police',officer27()+'<p>“Marine Police calling '+skipperNameHTML710()+'. '+(end?'We are conducting a landing inspection at the ramp.':'Stop for a safety and catch inspection, please.')+'”</p>'+'<button onclick="inspect(false)" style="background:#ffc15b;color:#062435;font-weight:800;border:0">Stop for inspection</button>'+btn('Refuse • −500 pts and '+(mi===23?'end trip':'fail mission'),'inspect(true)'),'BLUE LIGHTS • PATROL');return true;
 }
 function inspect(run){
  if(!scoring81()||!trip81.inspection156)return;
@@ -3007,7 +3109,9 @@ function inspect(run){
  for(let [key,points] of Object.entries(charges))fine81(key,points);
  stats.fines+=tickets.length;catchNotices=[];speedOffences=0;strikes=0;leaseNotice=0;save();renderTicket89();
  let charged=tickets.reduce((a,n)=>a+n.points,0),m=missing();
- if(run||m.length){trip81.failedSafety136=true;completed=false;pop(m.length?'MISSION FAILED — retry required':'Inspection • return to ramp',report+'<p>'+(run?'Inspection refused. The patrol ends your trip.':'Missing items • '+m.map(i=>escapeName76(kit[i])).join(', ')+'. The patrol ends this trip for safety.')+'</p><b>−'+charged+' points issued</b>'+(m.length?'<article><h2>Mission must be done again</h2><p>This attempt cannot be saved as a completed mission. Return to the briefing, select the correct safety kit and repeat the entire mission.</p></article>':'')+'<p>'+go(m.length?'Retry this mission':'Return to ramp','backToPlan()')+'</p>','MARINE POLICE');return}
+ if(run||m.length||charges["Safety equipment"]){trip81.failedSafety136=true;completed=false;const explore=mi===23;
+ const reason=[run?'You refused the inspection. The 500-point fine applies along with any outstanding notices.':'',charges['Safety equipment']?'You entered waters without the required safety kit. Upgrading later does not cancel the crossing.':''].filter(Boolean).join(' ');
+ pop(explore?'Trip ended':'Mission failed — retry required',officer27()+'<p>'+reason+'</p><b>−'+charged+' points issued</b><p>'+(explore?'Choose a new trip to head out again.':'This attempt does not count. Return to the briefing and repeat the entire mission.')+'</p>'+report.slice(officer27().length)+go(explore?'Plan another trip':'Retry this mission','backToPlan()'),'MARINE POLICE');return}
  tone(charged?210:720);pop(charged?'Inspection • fines issued':'Inspection passed',report+'<p>Gear complete. '+bag.length+' legal keepers.</p>'+(charged?'<b>−'+charged+' game points issued</b>':'<b>No infringements. All clear.</b>')+'<p>'+go(ending?'Continue to landing':'Continue trip','d.close();panel();if(ending)finish()')+'</p>','MARINE POLICE');
 }
 function event(){
@@ -3192,7 +3296,7 @@ function selectJob(i){if(!allowed(i)||live&&!readOnly)return;planned26=-1;localS
 function goal(i){return assignment(i)}
 function levelTrack(){return `<section class="cup"><h2>${campaignCount()===order.length?'Career complete':'Mission Progress'}</h2><div class="careerMeta122">${campaignCount()}/13 missions completed</div><div class="levels">${groups.map((g,l)=>`<button class="${l==level()?'sel':''}" onclick="selectJob(${g.find(i=>!done(i))??g[0]})" ${l>level()?'disabled':''}><span>${cleared(g)?'✓ ':''}${l+1}. ${titles[l]}</span><span class="chapterLock122">${l>level()?'Locked':g.filter(done).length+'/'+g.length}</span><progress max="${g.length}" value="${g.filter(done).length}"></progress></button>`).join('')}</div>${campaignCount()===order.length?btn('Congratulations','victory()','cta'):''}</section>`}
 function menu(){return groups.map((g,l)=>'<optgroup label="Level '+(l+1)+' • '+titles[l]+'" '+(l>level()?'disabled':'')+'>'+g.map(i=>'<option value="'+i+'" '+(mi===i?'selected':'')+'>'+(done(i)?'✓ ':l>level()?'🔒 ':'')+(order.indexOf(i)+1)+' · '+jobs[i][0]+'</option>').join('')+'</optgroup>').join('')}
-const scoring='<p>Rank players by completed missions, then by points. Only your best result for each mission counts. Discoveries and penalties on mission trips change your score immediately. The Cygnet Bream Fishing Tournament counts two black bream over 40 cm, measured and released at Port Cygnet. A replay can improve your score.</p><p>Mission scoring includes 400 for the objective, 150 for seamanship, 100 for responsible skippering, up to 100 for skill and judgement, 100 for assistance, 50 for your first wildlife identification and 100 for returning safely. Additional species count towards your logbook. Wrong decisions cost mission points. Marine Police check boats passing within 20 game metres. Trips without a patrol encounter have a one-in-three chance of a ramp inspection. Only unpaid notices are charged at each check. Uncharged notices do not reduce points.</p>'
+const scoring='<p>Rank players by completed missions, then by points. Only your best result for each mission counts. Discoveries and penalties on mission trips change your score immediately. The Cygnet Bream Fishing Tournament counts two black bream over 40 cm, measured and released at Port Cygnet. A replay can improve your score.</p><p>Mission scoring includes 400 for the objective, 150 for seamanship, 100 for responsible skippering, up to 100 for skill and judgement, 100 for assistance, 50 for your first wildlife identification and 100 for returning safely. Additional species count towards your logbook. Wrong decisions cost mission points. Marine Police check boats passing within 20 game metres. Trips without a patrol encounter have a one-in-three chance of a ramp inspection. Only unpaid notices are charged at each check. Fines are charged once without removing the seamanship or responsible skipper bonuses. A damaging collision still costs seamanship. Missing safety gear costs 200 points per trip on inspection. Refusal costs 500 points. Either ends the attempt. A farm crossing or illegal catch carries 100 points. Re-entering the same lease within 30 seconds of a notice adds no further charge.</p>'
 function scores(){
  const row=(name,value)=>'<tr><td>'+name+'</td><td>'+value+'</td></tr>';
  const career=order.filter(done),local=sideOrder.filter(done);
@@ -3210,7 +3314,7 @@ function scores(){
  const remaining=groups.map((g,l)=>{let list=g.filter(i=>!allowed(i));return list.length?'<details'+(l===level()+1?' open':'')+'><summary>🔒 Level '+(l+1)+' · '+titles[l]+'</summary><table>'+list.map(i=>row(jobs[i][0],'🔒')).join('')+'</table></details>':''}).join('');
  pop(campaignCount()===order.length?'🏆 Final standings':'Skipper’s scorecard','<h2>'+(playerName76()?escapeName76(playerName76())+' · ':'')+campaignCount()+'/13 career missions · '+total().toLocaleString('en-AU')+' pts</h2><div class="scoreList100"><h3>Career achievements</h3>'+(achievements?'<table>'+achievements+'</table>':'<p>No completed career missions.</p>')+'<h3>Extra Missions · '+localCount100()+' completed · '+localTotal100().toLocaleString('en-AU')+' pts</h3>'+(localRows?'<table>'+localRows+'</table>':'<p>No completed extra missions.</p>')+'<h3>Catch tally · '+fish.reduce((sum,f,i)=>sum+(stats.caught[i]||0),0)+' caught</h3><details><summary>View catches by species</summary><table>'+fish.map(([name],i)=>stats.caught[i]?row(name,stats.caught[i]):'').join('')+'</table></details>'+fishScores180()+'<h3>Other achievements & discoveries</h3>'+artTask15()+quarantineTask147()+coffeeTask25()+(badges||discovery?'<table>'+badges+discovery+'</table>':'<p>No discoveries logged yet.</p>')+'<h3>Locked career missions</h3>'+(remaining||'<p>All career missions unlocked.</p>')+'</div>'+back(),'SALTY C-DOG');
 }
-function breakdown(dock){let good=trip81.fines===0;return [['Mission objective',completed?400:0],['Seamanship',deductions||trip81.fines?0:150],['Responsible skipper',good?100:0],['Skill & judgement',Math.min(100,trip81.skill)],['Community assistance',helped||trip81.missionRescue?100:0],['Wildlife',localSeen.length?50:0],['Safe return',dock?100:0],['Collision damage',-damagePoints111()],['Other mistakes',-Math.max(0,deductions-damagePoints111())]]}
+function breakdown(dock){let good=!trip81.failedSafety136;return [['Mission objective',completed?400:0],['Seamanship',deductions?0:150],['Responsible skipper',good?100:0],['Skill & judgement',Math.min(100,trip81.skill)],['Community assistance',helped||trip81.missionRescue?100:0],['Wildlife',localSeen.length?50:0],['Safe return',dock?100:0],['Collision damage',-damagePoints111()],['Other mistakes',-Math.max(0,deductions-damagePoints111())]]}
 function result(dock){return Math.max(0,Math.min(1000,breakdown(dock).reduce((s,a)=>s+a[1],0)))}
 function finish(){
  if(rescue110?.phase==='handover')return;
@@ -3290,7 +3394,7 @@ pop(name,'<p>'+(zone==0?'Shark refuge • no targeting sharks, skates or rays ex
 let target,hooked,meter,misses,phase,aim,pointer,fi,size,why,sex,eggs,lastCorrect=false,missTarget=0
 function originalCast(i){if(i===23&&focus!==9||i===21&&focus!==13)return;let zone=sites[focus][4];if(closed(i))return pop('Closed season','<p>This species is closed today. Leave this gear stowed.</p>'+btn('Other tackle','again()')+btn('Back to chart','d.close()'))
 if([19,20].includes(i)&&!pack.has(i==19?14:15))return pop('Licence and gauge needed','<p>For '+fish[i][0]+', you need <b>'+kit[i==19?14:15]+'</b>. These are automatically included in the safety kits; return to your original ramp and start a new trip if they are missing. You can still fish for another species here.</p>'+btn('Other tackle','again()')+btn('Back to chart','d.close()'))
-if(limit(i))return pop('Limit reached','<p>'+limit(i)+'</p>'+btn('Other tackle','again()')+btn('Back to chart','d.close()'))
+
 landedFish=null;target=i;hooked=i;casts++;if(![19,20,23].includes(i)&&rand(4)==0&&missTarget<1){hooked=pick(sites[focus][3].filter(j=>![6,7,19,20,23,25].includes(j)&&!closed(j)));missTarget++}else missTarget=0
 mode=tackleName(i);active=true;meter=misses=0;pull=null;measured=0;aim=.48;phase=performance.now();offset=.65+Math.random()*.5;pointer=0;ready=false
 shells=shuffle([125+rand(7),132+rand(6),138+rand(17)])
@@ -3373,7 +3477,33 @@ if(ready){meter++;tone(500+meter*85);if(meter===3)return winCatch();aim=meter===
 else{misses++;tone(130);if(misses>=3)lost()}}
 function again(){tackle(focus)}
 function lost(msg){if(mi===13&&target===19&&focus===8)trip81.lobsterAttempt=true;active=false;pull=null;streak=0;pop('Nothing this time','<p>'+(target===19?'Zero catch • report at the reef before leaving. ':'')+(msg||tips[mode][0])+'</p>'+go('Retry • '+fish[target][0],'cast(target)')+btn('Change tackle','again()')+back())}
-function limit(i){let group=[13,14,16],count=bag.filter(f=>group.includes(i)?group.includes(f.i):i==f.i).length;if(count>=fish[i][1])return 'Daily or shared bag limit reached.';if(shark(i)&&bag.filter(f=>shark(f.i)).length>=5)return 'Combined shark boat limit reached.';return ''}
+function stock230(){
+ const day=new Date().getFullYear()*10000+localDay();
+ const k=stats.kept230??={day,today:[],stock:[]};
+ if(k.day!==day){k.day=day;k.today=[]}
+ while(k.stock.length<fish.length)k.stock.push(0);
+ while(k.today.length<fish.length)k.today.push(0);
+ return k
+}
+function counts230(i){
+ const k=stock230(),group=[13,14,16],sum=a=>group.includes(i)?group.reduce((n,j)=>n+a[j],0):a[i];
+ return [sum(k.today),sum(k.stock)]
+}
+function limit(i){
+ const [today,held]=counts230(i);
+ if(held>=fish[i][2])return 'Possession limit reached, including fish at home.';
+ if(today>=fish[i][1])return 'Daily or shared bag limit reached.';
+ if(shark(i)&&bag.filter(f=>shark(f.i)).length>=5)return 'Combined shark boat limit reached.';
+ return ''
+}
+function keptPanel230(){
+ const k=stock230(),rows=fish.map(([name],i)=>k.stock[i]||k.today[i]?'<tr><td>'+name+'</td><td>'+k.today[i]+'</td><td>'+k.stock[i]+'</td><td>'+(k.stock[i]?btn('Use one','useFish230('+i+')'):'')+'</td></tr>':'').join('');
+ return rows?'<details><summary>Catch at home • manage possession</summary><p>Use one when you eat a stored fish. Today’s bag count stays until local midnight. Shared limits combine species.</p><table><tr><th>Species</th><th>Today</th><th>Home</th><th></th></tr>'+rows+'</table></details>':''
+}
+function useFish230(i){
+ if(live&&!readOnly||!Number.isInteger(i)||!fish[i]||!$('kept230'))return;
+ const k=stock230();if(k.stock[i]>0){k.stock[i]--;save();$('kept230').innerHTML=keptPanel230();const el=$('kept230').querySelector('details');if(el)el.open=true}
+}
 let snapshot='',message='',replyText=''
 function kingCamera(){
 pop('Quick! Get the kingie!','<canvas id="snap" width="840" height="480" style="width:100%;border-radius:12px"></canvas><p>David R reckons the big ones always get away. Time to send him some evidence.</p>'+go('📷 Take photo','shutter()')+'','KINGFISH CHALLENGE • 1 / 2')
@@ -3420,7 +3550,7 @@ function catchCheck(){
  if(mi===46&&hooked===24&&landedFish)return pop('Black bream',catchArt77(24)+'<h1>'+size+'</h1><p>'+(!landedFish.atGround||landedFish.site!==15?'Outside the tournament area. Cast near the Port Cygnet marker.':qualifying184(landedFish)?'Over 40 cm! Release this bream to record it.':'This bream doesn’t qualify. It must be longer than 40 cm.')+'</p>'+go('Release fish','decide(false)'),'CYGNET BREAM FISHING TOURNAMENT');
 
  if(hooked===28||mi===42&&hooked===24)return pop(fish[hooked][0],catchArt77(hooked)+'<h1>'+size+'</h1><p>Catch and release • Return the fish to the river.</p>'+go('Release fish','decide(false)'),'RIVER FISHING');
- let i=hooked,[n,b,p,s]=fish[i];if(i===19&&sex==='Female')s=105;if(i===0)return pop(n,catchArt77(i)+'<h1>'+size+'</h1><p>Incidental catch • South-eastern zone</p>'+(mi===34&&i===24?'<p>Catch-and-release survey • Derwent bream are not recommended for eating.</p>':go('Keep','decide(true)'))+btn('Release','decide(false)')+btn('Sea fishing guide','guide92(true)')+'<details><summary>Check the rule</summary>'+why+'</details>','CATCH CHECK / '+sites[focus][0]);pop(n,(i===29?gurnardWarning172:'')+catchArt77(i)+'<h1>'+size+'</h1><p>'+(i==19?sex+(eggs?' carrying eggs':'')+' • carapace':i==20?'Widest shell measurement':i==4?'Upper jaw to tail end':'Whole catch')+'</p><p>In your icebox • '+bag.filter(f=>f.i==i).length+' of this species</p>'+(mi===34&&i===24?'<p>Catch-and-release survey • Derwent bream are not recommended for eating.</p>':go('Keep','decide(true)'))+btn('Release','decide(false)')+btn('Sea fishing guide','guide92(true)')+'<details><summary>Check the rule</summary>Minimum '+(s?s+([19,20].includes(i)?' mm':' cm'):'none listed')+' • daily '+b+' • possession '+p+(i===29?' • shared with ocean perch':'')+([13,14,16].includes(i)?' • shared with other sharks, rays and skates':'')+(i===23?' • shared with yellowfin and bigeye • boat 4, only 2 over 1.5 m':'')+(i==19?' • no egg-bearing females':'')+'</details>','CATCH CHECK / '+sites[focus][0])}
+ let i=hooked,[n,b,p,s]=fish[i];if(i===19&&sex==='Female')s=105;if(i===0)return pop(n,catchArt77(i)+'<h1>'+size+'</h1><p>Incidental catch • South-eastern zone</p>'+(mi===34&&i===24?'<p>Catch-and-release survey • Derwent bream are not recommended for eating.</p>':go('Keep','decide(true)'))+btn('Release','decide(false)')+btn('Sea fishing guide','guide92(true)')+'<details><summary>Check the rule</summary>'+why+'</details>','CATCH CHECK / '+sites[focus][0]);pop(n,(i===29?gurnardWarning172:'')+catchArt77(i)+'<h1>'+size+'</h1><p>'+(i==19?sex+(eggs?' carrying eggs':'')+' • carapace':i==20?'Widest shell measurement':i==4?'Upper jaw to tail end':'Whole catch')+'</p><p>Kept today • '+counts230(i)[0]+' / '+b+' · In possession • '+counts230(i)[1]+' / '+p+'</p>'+(mi===34&&i===24?'<p>Catch-and-release survey • Derwent bream are not recommended for eating.</p>':go('Keep','decide(true)'))+btn('Release','decide(false)')+btn('Sea fishing guide','guide92(true)')+'<details><summary>Check the rule</summary>Minimum '+(s?s+([19,20].includes(i)?' mm':' cm'):'none listed')+' • daily '+b+' • possession '+p+(i===29?' • shared with ocean perch':'')+([13,14,16].includes(i)?' • shared with other sharks, rays and skates':'')+(i===23?' • shared with yellowfin and bigeye • boat 4, only 2 over 1.5 m':'')+(i==19?' • no egg-bearing females':'')+'</details>','CATCH CHECK / '+sites[focus][0])}
 function record(i){stats.caught[i]=(stats.caught[i]||0)+1;save()}
 function decide(keep){
  let catchInfo=landedFish
@@ -3429,7 +3559,7 @@ function decide(keep){
  landedFish=null
  let i=catchInfo.species,wrong=keep&&why;record(i);let restricted=wrong&&i===0,short=wrong&&parseFloat(size)<(i===19&&sex==='Female'?105:fish[i][3]),pending=!!wrong&&scoring81();if(wrong){
  if(pending){let detail=fish[i][0]+' • '+size+' • '+why;catchNotices.push(detail);recordViolation89('Catch offence',detail,100)}
- streak=0;}else{bottle('catch'+i,1,'Good catch decision');if(keep)bag.push({i,size});streak++;save();tone(720);if(!wrong){record180(catchInfo);legalCatch81(catchInfo,keep);if(job[3]>=0)complete(catchInfo)}}
+ streak=0;}else{bottle('catch'+i,1,'Good catch decision');if(keep){bag.push({i,size});if(scoring81()){const k=stock230();k.today[i]++;k.stock[i]++}}streak++;save();tone(720);if(!wrong){record180(catchInfo);legalCatch81(catchInfo,keep);if(job[3]>=0)complete(catchInfo)}}
 pop(restricted?'Restricted catch':short?'Undersized catch':wrong?'Keeper rejected':keep?'In the icebox':'Released', (catchInfo.awards||[]).map(n=>'<p style="color:#ffc65a">★ '+n+' · +2 cold beverages</p>').join('')+'<p>'+fish[i][0]+' • '+size+(catchInfo.lb?' · '+catchInfo.lb+' lb':'')+'</p><p>'+(why||'Within the modelled limits. Releasing a legal catch is fine.')+'</p>'+(i==19?'<p>'+(keep&&!wrong?'Tail marked. ':'')+(mi===13?'Return to the fishing panel and submit your catch report before leaving.':'Game catch report filed before moving.')+'</p>':'')+(pending?'<p>Violation recorded. No points deducted unless inspected by Marine Police.</p>':'')+'<b>'+(pending?'':wrong?'Practice • illegal catch':'Catch streak • '+streak)+'</b><p>'+(mi===46?result184(catchInfo):catchInfo.ball144&&bonusBirds158()?'Caught under the gulls. '+(completed?returnNote():'Carry on with '+job[0]+'.'):mi===41?(completed?'✓ '+tally144()+' • '+returnNote():(catchInfo.ball144?([26,27].includes(i)?'Bycatch. ':''):'Cast a metal lure into the bait ball. ')+tally144()):job[3]<0?'':completed?'✓ Well done, '+skipperNameHTML710()+'. '+returnNote():mi===43&&trip81?.lap17!==5?'Finish the clockwise lap first, then catch a gurnard off Alonnah.':'Mission still open. '+(i!==job[3]?'That catch was '+fish[i][0]+'. ':catchInfo.site!==job[2]||!catchInfo.atGround?'Wrong fishing spot. ':'')+'Land <b>'+fish[job[3]][0]+'</b> at <b>'+marks[job[2]].n+'</b> and legally keep or release it.')+'</p>'+(completed?returnAction():go('Fish again','again()'))+btn('Back to map','d.close();panel()'))}
 let opening=true,beat=0,nextBeat=0,track,started=false,musicOn34=true
 // Across the Channel — Stage 19.15 from 3.8 seconds, locked to the opening animation.
@@ -5377,7 +5507,7 @@ function waterFlow34(p){
 }
 function seaUpdate34(dt){
  if(!sea34)return;
- sea34.time+=dt;showerStep151(dt);simClock=sea34.start+sea34.time/225;lightMode35=lightBucket79(simClock);
+ sea34.time+=dt;showerStep151(dt);simClock=sea34.start+sea34.time/225;lightMode35=lightBucket79(simClock);shifts231();
  if(sea34.time>=sea34.nextChange){
   sea34.windTarget=clamp3(sea34.windTarget+(Math.random()-.48)*9,3,19);
   sea34.dirTarget=windDir3+(Math.random()-.5)*1.7;
@@ -5429,7 +5559,7 @@ function closest34(dx,dz,vx,vz){
  const v2=vx*vx+vz*vz,t=v2>.001?-(dx*vx+dz*vz)/v2:Infinity;
  return {t,d:t>=0&&Number.isFinite(t)?Math.hypot(dx+t*vx,dz+t*vz):Math.hypot(dx,dz)};
 }
-function contactVelocity34(v){
+function contactVelocity34(v){if(v.jet231)return {x:Math.cos(v.heading)*v.speed231,z:Math.sin(v.heading)*v.speed231};
  if(v.docked91||v.arrived91||v.wait91>0)return {x:0,z:0};
  if(v.line?.length>1&&!v.hunt){
   let j=clamp3(v.step??v.j??0,0,v.line.length-1);
@@ -5801,7 +5931,24 @@ function shoreAhead3(){
  }
  return Infinity;
 }
+function vulnerable230(p){
+ const x=p.x*SX3,z=p.y*SZ3,near=(u,v)=>(u-x)**2+(v-z)**2<=2500;
+ if(daylight231())for(const [g,,,surf] of life215)if(near(g.position.x,g.position.z))return surf?'a surfer':'a swimmer';
+ if(daylight231()&&diver216&&near(diver216.site.position.x+diver216.diver.position.x,diver216.site.position.z+diver216.diver.position.z))return 'a diver';
+ for(const v of locals)if(v.kind==='kayak'&&worldGap111(p,entityPose3(v))<=50)return 'a kayak';
+ if(incident&&worldGap111(p,incident)<=50){
+  const m=incidentMesh43(incident);
+  if(m==='sos swimmer'||m==='sos kayak')return m==='sos kayak'?'a kayak':'a swimmer'
+ }
+ const r=rescue110;
+ if(r?.p&&['alert','collect','boarding','radio','air'].includes(r.phase)&&worldGap111(p,r.p)<=50){
+  if(r.type==='swimmer')return 'a swimmer';
+  if(r.type==='shark')return 'a diver rescue'
+ }
+ return ''
+}
 function speedZone27(p){
+ const person=vulnerable230(p);if(person)return person;
  prepareGeo3();
  const d=-shore14(p.x,p.y);
  if(d<0||d>2.5)return '';
@@ -7029,7 +7176,7 @@ function layers216(x,z,u,tide){
  }
  if(!diver216)return;
  let {site,diver,buoy,cloth}=diver216,X=x-site.position.x,Z=z-site.position.z;
- site.visible=X*X+Z*Z<950*950;
+ site.visible=daylight231()&&X*X+Z*Z<950*950;
  if(!site.visible)return;
  for(let i=0;i<2;i++){
   const r=diver216.rings[i],phase=(u*.47+i*.5)%1;
@@ -7217,7 +7364,7 @@ const npcTypes43={
  'Motor yacht':{mesh:'npc motor yacht',L:14.2,B:4.4,rate:1.10,hull:0xf1e9db,trim:0x41566e}
 };
 const npcByMesh43=Object.fromEntries(Object.values(npcTypes43).map(s=>[s.mesh,s]));
-function npcSpec43(v){if(v.berthScale15){let s=commercial91[v.type];return {...s,L:s.L*v.berthScale15,B:s.B*v.berthScale15}}return commercial91[v.type]||npcTypes43[v.type]||null}
+function npcSpec43(v){if(v.jet231)return skiSpec231;if(v.berthScale15){let s=commercial91[v.type];return {...s,L:s.L*v.berthScale15,B:s.B*v.berthScale15}}return commercial91[v.type]||npcTypes43[v.type]||null}
 function npcMesh43(v){
  return npcSpec43(v)?.mesh||(v.type==='Pirate'?'pirate':v.type==='Bruny ferry'?'vehicle ferry':v.type.includes('Bay Cruise')?'ferry':v.type.includes('Cruise')||v.type==='RSV Nuyina'?'ship':v.type==='Peter George'?'workboat':v.type==='Yacht'?'npc sloop':'yacht')
 }
@@ -7336,6 +7483,7 @@ function npcModel43(type){
  g.userData.npc43=true;g.userData.sailing43=type.includes('sloop')||type.includes('ketch')||type.includes('catamaran')||type.includes('dinghy');return g;
 }
 function npcMap43(c,v,scale){
+ if(v.jet231){c.fillStyle=v.col;c.beginPath();c.ellipse(0,0,6,2.75,0,0,TWO3);c.fill();c.fillStyle='#142c42';c.fillRect(-3,-2,4,4);return true}
  if(majorChart91(c,v))return true;
  let s=npcSpec43(v);if(!s)return false;
  let sailing=/Sloop|Ketch|catamaran|dinghy/.test(v.type),big=s.L>7;
@@ -7575,7 +7723,7 @@ function bird227(g,type){
  bar3(g,[0,y+.19,-.34],[0,y+.17,penguin?-.44:gull?-.49:-.68],.034,penguin?0x46525b:gull?0xdc4231:0xf86421);
  return g
 }
-function objectFor3(type){if(type==='tender228')return compactCommercial91(tender228());
+function objectFor3(type){if(type==='jetski231')return skiModel231();if(type==='tender228')return compactCommercial91(tender228());
  if(type==='police')type='police91';if(type==='vehicle ferry')type='bruny91';if(commercialMesh91[type])return compactCommercial91(commercialModel91(type));
  if(npcByMesh43[type])return npcModel43(type);if(type.startsWith('sos '))return incidentModel43(type);if(type==='kayak'||type==='distressed kayak')return kayakModel43(type==='distressed kayak');
  let g=new THREE.Group(),c=type==='police'?0x2358af:type==='pirate'?0x1c2330:type==='distress'?0xd33b36:0xe9e9dd;
@@ -7784,6 +7932,11 @@ function updateEntities3(t){animate23(t);rowFrame1512();
   if(u.sos43){u.sos43.visible=!p.used;let w=clamp3(Math.hypot(x-boat.x*SX3,z-boat.y*SZ3)*.048,8,25);u.sos43.scale.set(w,w*.375,1)}if(u.waveArm43&&!p.used)u.waveArm43.rotation.z=.3+.45*Math.sin(t*5);if(u.sailing43)o.rotation.z=.035*Math.sin(t*.65+p.x);
   o.visible=Math.hypot(o.position.x-boat.x*SX3,o.position.z-boat.y*SZ3)<5900;u.last=now;u.lastPos={x,z};u.gone=null;
   if(p.comp188){o.rotation.z=.017*Math.sin(now*1.48+p.index);cast188(o,p)}
+  if(u.foam231){
+   const k=Math.min(1,p.speed231/8);u.foam231.visible=k>.1;
+   u.foam231.scale.set(1,.85+.2*Math.sin(t*19),.68+k*.43+.055*Math.sin(t*13));
+   o.rotation.z=p.dir*k*.17*Math.cos(p.phase231)**4;o.rotation.x=.052*k+.021*Math.sin(t*5)
+  }
   if(u.prop93)u.prop93.rotation.z=t*27;
   if(u.flash)u.flash.material.emissiveIntensity=Math.sin(t*12)>0?2.5:.2;
   if(u.flashLights91)for(let [i,m] of u.flashLights91.entries())m.material.emissiveIntensity=p===pursuit?(Math.sin(t*12+i*Math.PI)>0?3.2:.18):.22;
@@ -7791,7 +7944,7 @@ function updateEntities3(t){animate23(t);rowFrame1512();
  // Retired contacts keep an after-encounter presence. Vessels sail away while
  // warning markers and wildlife linger, then withdraw gradually over ~20 seconds.
  for(let [key,o] of helmEntities)if(!seen.has(key)){
-  if(key?.comp188){scene3.remove(o);disposeBoat32(o);helmEntities.delete(key);continue}
+  if(key?.off231||key?.comp188){scene3.remove(o);disposeBoat32(o);helmEntities.delete(key);continue}
   let u=o.userData;if(u.gone==null){u.gone=now;u.last=now;}
   let age=now-u.gone,dt=clamp3(now-u.last,0,.1);u.last=now;
   if(u.sos43)u.sos43.visible=false;let movingContact=u.npc43||u.commercial91||['police','ferry','vehicle ferry','workboat','ship','distress','plane','heli','float','pirate','yacht'].includes(u.kind);
@@ -7852,7 +8005,7 @@ const lineOptions3=[3,6,10,15,20,30,40];
 function cast(i){
  if(i===23&&focus!==9||i===21&&focus!==13)return;
  if([19,20].includes(i))return originalCast(i);
- if(closed(i)||limit(i))return originalCast(i);
+ if(closed(i))return originalCast(i);
  const p=profile3[i]||profile3[1], bottom=Math.max(3,Math.round(depth3(marks[focus]||boat)));
  const fishDepth=p[3]==='bottom'?Math.max(1,bottom-1):p[3]==='surface'?Math.min(bottom-1,1.5):Math.max(1,bottom*(i===6?.45:.6));
  simFish={p,bottom,fishDepth,habitat:habitat35(marks[focus]||boat),currentKn:Math.hypot(sea34?.current.x||0,sea34?.current.z||0),driftM:0,range:Math.round(12+Math.random()*18),bearing:0,rig:0,line:6,drag:35,rod:45,dir:0,power:50,phase:'setup',time:0,last:performance.now(),depth:0,interest:0,reel:false,strikeWait:0,lureX:0,runSeed:Math.random()*6.28,feedback:''};
@@ -8765,7 +8918,7 @@ function riverEdge15(p){return p&&dist(p,marks[18])<=12&&isWater3(p)&&-shore14(p
 function lure15(k){return k===5&&practice15()?'Small hardbody':tackle92[k]}
 
 let trip81=newTrip81();
-function newTrip81(){return {collisions111:[],skill:0,skillKeys:new Set(),species:new Set(),discoveries:{},fines:0,penalties:{},gamePenalties:{},notices89:[],patrolSelected89:false,patrolOffered89:false,patrolChecked89:false,gearAudit89:'',wreck:false,ferry:false,bridge:false,lobsterAttempt:false,missionRescue:false,kayakRescued:false,banked:false}}
+function newTrip81(){return {leases230:new Map(),collisions111:[],skill:0,skillKeys:new Set(),species:new Set(),discoveries:{},fines:0,penalties:{},gamePenalties:{},notices89:[],patrolSelected89:false,patrolOffered89:false,patrolChecked89:false,gearAudit89:'',wreck:false,ferry:false,bridge:false,lobsterAttempt:false,missionRescue:false,kayakRescued:false,banked:false}}
 function patrolDraw89(random=Math.random()){return random<1/3}
 function patrolEligible89(){return scoring81()&&trip81.patrolSelected89&&!trip81.patrolOffered89&&!trip81.patrolChecked89}
 function pendingTickets89(){return (trip81?.notices89||[]).filter(n=>!n.paid)}
@@ -8781,7 +8934,11 @@ function recordGear89(force=false){
  const signature=highest+':'+kitClass37;
  if(!force&&trip81.gearAudit89===signature)return;
  trip81.gearAudit89=signature;
- for(let item of missing())recordViolation89('Safety equipment',kit[item],100,true);
+ const absent=missing();if(!absent.length)return;
+ const prior=trip81.notices89.find(n=>n.key==='Safety equipment');
+ const detail='Missing gear for '+waterNames[highest]+' • '+absent.map(i=>kit[i]).join(', ');
+ if(!prior)recordViolation89('Safety equipment',detail,200,true);
+ else if(!prior.paid&&highest>waterNames.indexOf(prior.area)){prior.detail=detail;prior.area=waterNames[highest];renderTicket89()}
 }
 function renderTicket89(){
  let el=$('violationTicket89');if(!el)return;
@@ -10678,7 +10835,7 @@ function tackleBox179(p){
  <div id="baitTray179"><span class="cap">Bait</span><div id="baits179" class="tray"></div></div>
  <label><output id="range179"></output><span id="dist179">Cast distance</span><input id="setback92" type="range" min="5" max="85" step="1" value="25"></label>
  <label><output id="dragRead180">30%</output>Starting drag<input type="range" id="starting180" min="10" max="90" step="5" value="30"></label></div>
- <div id="cray23" hidden><label>Crayfish bait<select id="frames23"><option>Wrasse frames</option><option>Mackerel</option><option>Australian salmon frames</option><option>Squid heads</option></select></label><label>Have you paid for a rock lobster ring licence in this game?<select id="paid23"><option value="">Choose an answer</option><option value="yes">Yes, paid</option><option value="no">No, unlicensed</option></select></label><small>A licence is required to set a ring. An unlicensed catch incurs a game infringement.</small></div>
+ <div id="cray23" hidden><label>Crayfish bait<select id="frames23"><option>Wrasse frames</option><option>Mackerel</option><option>Australian salmon frames</option><option>Squid heads</option></select></label><label>Have you paid for a rock lobster ring licence in this game?<select id="paid23"><option value="">Choose an answer</option><option value="yes">Yes, paid</option><option value="no">No, unlicensed</option></select></label><small>A licence is required to set a ring. An unlicensed catch is released and carries a 100-point notice payable on inspection.</small></div>
  </section><aside><div id="previewBlock179"><span class="cap">Rig preview</span><div id="preview179"></div></div>
  <p id="rigTip92"></p><div id="fav179" class="notes"><b>Favourite outfits</b><div id="slots179"></div><small id="msg179" role="status">Save the current setup or tap a favourite to load it.</small></div>
  <small id="help179">Light line tempts wary fish. Set drag before casting with [,] and [.]. Ease off on runs and wind when the fish rests.</small><div class="legend179"><span style="color:#ffbd57">∩ Fish</span><span style="color:#59daef">⠿ Baitfish</span><span style="color:#51da85">╿ Weed</span><span style="color:#ff94ba">━ Rig</span></div></aside></div>
@@ -10854,7 +11011,7 @@ function action92(){
   let p=currentBoat3();if(s.elapsed<(s.phase==='soak'?12:8)){s.message='Give it a little longer.';return}if(!helmReady3()||dist(p,s.pos)>2.5){s.message='Return to the marked position and stop first.';return}
   if(mi===13&&s.mode==='ring'&&s.licensed&&dist(p,marks[8])<4)trip81.lobsterAttempt=true;let i=s.mode==='ring'?19:20,school=returns92(s.pos,5).find(f=>f.i===i);
   if(s.mode==='ring'&&!school&&Math.random()<({'Wrasse frames':.22,'Mackerel':.25,'Australian salmon frames':.23,'Squid heads':.3}[s.bait]||.3)){stow92('No catch this time.');if(mi===13)panel();return}
-  if(i===19&&!s.licensed){fine81('Unlicensed lobster ring',100);stow92('Lobster released.');return pop('Marine Police • infringement','<h2>Unlicensed rock lobster catch</h2><p>The lobster was released. You need a paid ring licence before setting gear. This catch does not count towards your mission.</p><b>Game penalty • 100 points</b>'+go('Review licence and gear','d.close();openFishing92()')+back(),'FISHERIES CHECK')}
+  if(i===19&&!s.licensed){recordViolation89('Unlicensed lobster ring','Rock lobster caught without a paid ring licence',100);stow92('Lobster released.');return pop('Catch released','<h2>Unlicensed rock lobster catch</h2><p>The lobster was released. You need a paid ring licence before setting gear. This catch does not count towards your mission.</p><b>Notice logged • 100 points only if inspected</b>'+go('Review licence and gear','d.close();openFishing92()')+back(),'FISHERIES CHECK')}
   s.species=i;s.length=size92(i);s.school=school;s.junk=-1;land92(s);return
  }
  if(s.phase==='fight')s.message='Bring it closer and tire it out before using the net.';
@@ -11930,7 +12087,7 @@ function npcBody111(v,key=v,p=entityPose3(v)){
  return body111(key,v,p,headingFor111(v,p),L,B,kayak?'Kayak':v.n||v.type||'Workboat',kayak?'kayak':police?'police':v.majorRoute91?'large':'vessel');
 }
 function bodies111(){
- const all=crews1512.map(rowBody1512);
+ const all=daylight231()?crews1512.map(rowBody1512):[];
  for(const b of fleet188())all.push(body111(b,b,b,b.heading,b.L,b.B,b.type,b.style==='log'?'timber':'vessel'));
  for(let v of traffic.concat(locals)){all.push(npcBody111(v))}
  if(electric)all.push(npcBody111(electric));
@@ -12327,7 +12484,7 @@ function playerGuide122(){
  <h3>Take the helm</h3><p>Tap the power switch, then Cast off. Select F or R and drag the stick away from the centre to add power. Drag it back to the centre for idle. The Cast off switch becomes the anchor or GPS hold. Open Menu for trip details and pace. Idle down before selecting neutral; wait until almost stopped before shifting into reverse. Hold Shift with W or S for finer throttle changes. Neutral does not stop drift. Slow down near ramps, shore, swimmers and other craft.</p><div class="keyGrid122">${shortcuts.map(([key,label])=>'<div><kbd>'+key+'</kbd><span>'+label+'</span></div>').join('')}</div><p>The shallow alarm sounds at 2 m. The dials show speed through water and fuel. Read your heading in degrees and compass letters above the hull bar. If drift or a collision leaves you stuck, stop and tap Reset [B]. It moves the boat to nearby clear water and keeps existing damage and penalties. Use the chart to plan around hazards.</p>
  <h3>Fishing</h3><p>Press Z for sonar or C for fishing. Read the newest arches at the right edge. The count shows nearby schools, and the white line shows your lure depth. In range means a fish can take your offering. Try another depth or location if the display stays quiet. Select a gear to return to the map after fishing. Watch the bite, strike, wind in, control drag, lift the rod and land the fish. Troll for pelagic species using the boat controls; for crayfish, confirm your licence and choose ring bait. Set the ring with [C] and lift it after 12 seconds with [O]. For abalone, stop in neutral over reef and choose Abalone reef survey. Start with [C], stay by the marker for 8 seconds and inspect with [O].</p><div class="keyGrid122"><div><kbd>C</kbd><span>Fishing deck / cast / deploy ring</span></div><div><kbd>O</kbd><span>Strike / land</span></div><div><kbd>Y (hold)</kbd><span>Wind in (or tap / hold the reel)</span></div><div><kbd>L</kbd><span>Lift / jig</span></div><div><kbd>, / .</kbd><span>Adjust drag</span></div></div><p>Fish are measured for you. Choose keep or release using the species limit, closed season and area rules. A legal release of the requested species can count towards a mission.</p><button class="guideLink122" onclick="guide92()">Fishing guide · all 28 species →</button>
  <h3>Lookout, rescues &amp; rewards</h3><p>Alerts show bearing and distance. Mark a contact, approach slowly, stop and respond. Red SOS markers locate people in distress. Follow the rescue instructions. At Domain, stop beside the marked jetty and press E. Your boat holds position while the paramedics move the patient into the ambulance. You can skip optional contacts. Green bottles are collected automatically. Trade five in the esky for 180 fuel units. Watch your round-trip range and keep a reserve. Reserve fuel takes over when the tank runs dry. Radio Dave can deliver 300 fuel units for six bottles, up to three deliveries per career.</p>
- <h3>Rules &amp; good seamanship</h3><p>Keep clear of shipping, swimmers, wildlife, marine farms and hazards. Use permitted Tasman Bridge spans, not the middle three. You start each trip with five hull bars. Damaging impacts take one bar, reduce speed and cost trip points. On your last bar, an impact at 3 knots or more sinks your boat and resets all Tinny Missions. Gentle fender contact is free. For scoring, speed tickets apply only above 12 knots for at least 1.5 seconds close to a beach or urban shore. This game threshold is separate from real boating rules. Notices for rules violations only become fines if Marine Police check you. Patrols check your gear, catch and outstanding notices within 20 game metres. A fresh encounter can trigger another check. If you haven’t been checked at sea, there’s a one-in-three chance of a ramp inspection.</p><p>For whale-watching challenges, stop outside the marked exclusion ring. For the orca sighting, hold position 300–1,600 game metres away for three seconds. Check water-class requirements, no-fishing zones, size and bag limits in the detailed rules.</p><button class="guideLink122" onclick="ruleDetails122()">Detailed rules, limits &amp; references →</button>
+ <h3>Rules &amp; good seamanship</h3><p>Keep clear of shipping, swimmers, wildlife, marine farms and hazards. Use permitted Tasman Bridge spans, not the middle three. You start each trip with five hull bars. Damaging impacts take one bar, reduce speed and cost trip points. On your last bar, an impact at 3 knots or more sinks your boat and resets all Tinny Missions. Gentle fender contact is free. A 50-point speed notice applies above 12 knots for 1.5 seconds within 50 game metres of a beach, urban shore, swimmer, surfer, diver or kayak. This game threshold is separate from real boating rules. Notices for rules violations only become fines if Marine Police check you. Patrols check your gear, catch and outstanding notices within 20 game metres. A fresh encounter can trigger another check. If you haven’t been checked at sea, there’s a one-in-three chance of a ramp inspection.</p><p>For whale-watching challenges, stop outside the marked exclusion ring. For the orca sighting, hold position 300–1,600 game metres away for three seconds. Check water-class requirements, no-fishing zones, size and bag limits in the detailed rules.</p><button class="guideLink122" onclick="ruleDetails122()">Detailed rules, limits &amp; references →</button>
  <h3>Finish your trip</h3><p>Return to your original ramp after completing the task. Finish and save to bank your result. Career and local scores are separate; only your best result per mission counts. Explore mode saves discoveries, not a mission score. Clear the missions in each career chapter to unlock the next.</p><details><summary>How scores are calculated</summary><p>Up to 1,000 points per scored trip: objective 400, seamanship 150, responsible skipper 100, skill 100, assistance 100, wildlife 50 and safe return 100. Fines remain even if you abandon a trip. Click Hull Condition when stopped in neutral for contact history. A damaging collision also forfeits the clean-trip seamanship bonus.</p></details>
  <p class="guideCaution122">Game conditions, geography, rules and penalties are simplified for play. Always check current <a href="https://mast.tas.gov.au/" target="_blank" rel="noopener">MAST</a> and <a href="https://fishing.tas.gov.au/" target="_blank" rel="noopener">Fishing Tasmania</a> guidance for real trips.</p>
  </div>`+back(),'SKIPPER / FIELD GUIDE');
@@ -12705,7 +12862,7 @@ function launchRows1512(){
 }
 function rowBody1512(r){return body111(r,r,r.p,r.p.heading,r.L,5.5,'Regatta crew '+(r.lane+1),'kayak')}
 function rowTick1512(dt,set){
- if(!crews1512.length)return;
+ if(!daylight231()||!crews1512.length)return;
  const turning=crews1512.every(r=>r.d>=raceLength176);
  for(const r of crews1512){
   const k=(r.lane+5*r.heat)%6;
@@ -12744,7 +12901,7 @@ function rowScene1512(){
 }
 function rowFrame1512(){
  if(rowingView1512)rowingView1512.group.visible=false;
- if(!crews1512.length||worldGap111(currentBoat3(),{x:166,y:28})>1150)return;
+ if(!daylight231()||!crews1512.length||worldGap111(currentBoat3(),{x:166,y:28})>1150)return;
  if(rowingView1512?.group.parent!==scene3)rowingView1512=rowScene1512();
  rowingView1512.group.visible=true;
  const tmp=new THREE.Object3D(),up=new THREE.Vector3(0,1,0),dir=new THREE.Vector3(),colour=new THREE.Color();
@@ -12799,7 +12956,7 @@ function bridgewaterScene1316(root){
  const q=regattaPoint1316(),[rx,rz]=world3(q),cv=document.createElement('canvas');cv.width=1024;cv.height=384;const c=cv.getContext('2d');c.fillStyle='#fff2c0';c.fillRect(0,0,1024,384);c.strokeStyle='#b63829';c.lineWidth=22;c.strokeRect(11,11,1002,362);c.fillStyle='#932e24';c.textAlign='center';c.font='bold 94px Arial';c.fillText('To New Norfolk,',512,112);c.font='bold 76px Arial';c.fillText('closed due to',512,218);c.fillText('Rowing Regatta',512,315);const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;const sign=new THREE.Mesh(new THREE.PlaneGeometry(15,5.625),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));sign.position.set(rx,5,rz);root.add(sign);for(let k of [-1,1])box3(root,rx+k*6,1.8,rz,.22,4.5,.22,0x666b65);
 }
 function bridgewaterChart1316(c,X,Y,px,labels,mini){
- if(live&&!readOnly&&!training78&&(mini||px>=3))for(const r of crews1512){
+ if(daylight231()&&live&&!readOnly&&!training78&&(mini||px>=3))for(const r of crews1512){
   c.save();c.translate(X(r.p),Y(r.p));c.rotate(r.p.heading);c.lineCap='round';c.strokeStyle='#'+r.colour.toString(16).padStart(6,'0');c.lineWidth=mini?1.4:2;
   c.beginPath();c.moveTo(-3,0);c.lineTo(3,0);c.stroke();c.restore()
  }
@@ -13544,10 +13701,93 @@ function pier215(g,l){
  }
 }
 let life215=[],car215;
+const fabrics230=[0x139ca2,0xe7523b,0x275caa,0xf7ae2f,0x873464,0x23354b,0x76bc81],skins230=[0xd89465,0x875436,0xecba89,0xb17554,0x603928];
+function bather230(root,p,i,j){
+ const style=(i+j)%5,g=group23(root,p),skin=skins230[(2*i+j)%5],c=fabrics230[(j*3+i)%7],hat=fabrics230[(i+j+3)%7],hair=[0x49352c,0x2f201e,0xd3a15b][j%3];
+ g.rotation.y=j*1.84+i*.71;g.name=['Freestyle','Treading water','Back float','Swim ring','Breaststroke'][style];
+ const prone=style===0||style===4,flat=style===2||prone;
+ const y=prone?.085:style===3?.49:style===1?.33:.145;
+ oval3(g,0,y,0,.305,.34,.34,skin);
+ oval3(g,0,y+.113,.025,.32,.18,.34,prone?hat:hair);
+ if(!flat)oval3(g,0,y-.21,0,.145,.25,.145,skin);
+ oval3(g,0,flat?-.025:y-.465,flat?.504:0,.51,flat?.27:.65,flat?.73:.34,c);
+ const arms=[],legs=[];
+ for(const k of [-1,1]){
+  let arm=new THREE.Group();g.add(arm);arms.push(arm);
+  arm.position.set(.205*k,flat?.01:y-.307,flat?.26:0);
+  bar3(arm,[0,0,0],[k*.19,.03,-.29],.072,skin);
+  bar3(arm,[k*.19,.03,-.29],[k*.12,-.07,-.59],.057,skin);
+  oval3(arm,k*.12,-.07,-.615,.12,.08,.17,skin);
+  if(flat){
+   let leg=new THREE.Group();legs.push(leg);g.add(leg);leg.position.set(.115*k,-.06,.78);
+   bar3(leg,[0,0,0],[k*.057,0,.35],.097,c);bar3(leg,[k*.057,0,.35],[k*.092,0,.82],.068,skin);
+   oval3(leg,k*.092,.015,.86,.111,.14,.2,skin)
+  }
+ }
+ if(style===3){
+  const ring=addMesh3(g,new THREE.TorusGeometry(.54,.145,8,30),hat,0,.07,0);ring.rotation.x=1.57;
+  for(let k=0;k<4;k++){let m=addMesh3(g,new THREE.TorusGeometry(.54,.149,8,5,.39),0xfff6e7,0,.07,0);m.rotation.x=1.57;m.rotation.z=k*1.57}
+ }
+ const ripple=addMesh3(g,new THREE.RingGeometry(.66,.693,22),0xc4ebec,0,.025,.4,{transparent:true,opacity:.37,side:THREE.DoubleSide});ripple.rotation.x=-Math.PI/2;ripple.scale.y=1.53;
+ g.userData.swim230={style,arms,legs,ripple,heading:g.rotation.y,x:g.position.x,z:g.position.z};life215.push([g,0,j+5*i,false])
+}
+function animateBather230(g,t){
+ const {style,arms,legs,ripple,heading,x,z}=g.userData.swim230;
+ const u=Math.sin(t*.26),v=Math.sin(t),flat=legs.length>0;
+ const reach=style===0||style===4?2.25:.35;
+ if(style===0||style===4)g.rotation.y=heading+Math.atan2(-.12*u,Math.cos(t*.26));
+ g.position.set(x-reach*u*Math.sin(heading),tideHeight34()*DEM_SCALE78+.045*v,z-reach*u*Math.cos(heading));
+ g.rotation.z=.07*Math.cos(t);
+ ripple.scale.x=.98+.16*v;
+ arms.forEach((a,n)=>{
+  const k=n?1:-1;
+  a.rotation.y=k*([-.17,-1.78,-1.24,-1.34,-.73][style]+(style===4?.79:style===1?.4:.11)*v);
+  a.rotation.x=style===0?t*1.75+n*Math.PI:style===3?.13:-.10+.16*Math.cos(t+n);
+  if(flat)legs[n].rotation.x=.14*k*Math.sin(t*2.5)
+ })
+}
+function sun230(root,loc,i){
+ const sizes=[[1,2,4],[3,1,2],[2,4,1]][i%3];
+ for(let j=0;j<3;j++){
+  const offset=(j-1)*1.17+(i%3-1)*.16,b=loc(offset,.58),q=loc(offset+.18,.58),angle=bearing3(b,q);
+  for(let n=0;n<sizes[j];n++){
+   const seed=i*11+j*3+n,p=localRampPoint40(b,angle,.55*Math.sin(seed*2.47),(n-(sizes[j]-1)/2)*1.85);
+   const height=(u,v)=>roadTerrainY200(p.x+u/SX3,p.y+v/SZ3),y=height(0,0);
+   if(y<.16||shore14(p.x,p.y)<.19||ports.some(r=>worldGap111(r,p)<20))continue;
+   const dx=height(.5,0)-height(-.5,0),dz=height(0,.5)-height(0,-.5);
+   if(Math.hypot(dx,dz)>.38)continue;
+   const base=group23(root,p,y+.054),g=new THREE.Group();base.add(g);
+   base.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(-dx,1,-dz).normalize());
+   g.rotation.y=-angle+.28*Math.sin(seed)+(n===2?Math.PI:0);
+   const skin=skins230[seed%5],c=fabrics230[seed%7],towel=fabrics230[(seed+3)%7];
+   box3(g,0,0,0,1.08,.04,2.24,towel);
+   for(let k of [-1,1]){
+    for(let h of [.91,1.01])box3(g,0,.022,k*h,1.084,.012,.048,0xfff3da);
+    bar3(g,[k*.116,.17,.19],[k*.15,.145,.47],.105,c);
+    bar3(g,[k*.15,.145,.47],[k*.189,.108,.883],.071,skin);
+    oval3(g,k*.189,.155,.896,.14,.214,.132,skin);
+    const rest=(seed+n)%3===0||k===1&&seed%2;
+    const elbow=[k*.39,.14,rest?-.58:-.09];
+    bar3(g,[k*.198,.174,-.41],elbow,.069,skin);bar3(g,elbow,[k*(rest?.107:.31),.13,rest?-.73:.194],.061,skin)
+   }
+   oval3(g,0,.183,-.134,.484,.32,.815,c);
+   oval3(g,0,.196,-.674,.314,.322,.373,skin);
+   oval3(g,0,.173,-.781,.326,.298,.231,0x49362c);
+   if(seed%3===1)oval3(g,0,.35,-.743,.5,.086,.44,0xe7ce90);
+   if(!n){oval3(g,.68,.144,.63,.36,.28,.47,0xf8db99);box3(g,.68,.28,.63,.33,.061,.4,0xa97540)}
+  }
+ }
+}
 function shoreLife215(){
+ if(beach231&&!(beach231.visible=daylight231()))return;
  const u=serviceTime;
  for(let [g,y,i,surf] of life215){
-  let t=u*1.84+i*3.47;g.position.y=y+.13*Math.sin(t);g.rotation.z=.12*Math.sin(t*.8);
+  let t=u*1.84+i*3.47;
+  if(g.userData.swim230){
+   g.visible=Math.hypot(g.position.x-boat.x*SX3,g.position.z-boat.y*SZ3)<540;
+   if(g.visible)animateBather230(g,t);continue
+  }
+  g.position.y=y+.13*Math.sin(t);g.rotation.z=.12*Math.sin(t*.8);
   if(surf){g.position.x=g.userData.x+3.4*Math.sin(t*.28);g.rotation.x=.12*Math.cos(t)}
  }
  if(car215){
@@ -13628,10 +13868,11 @@ function coast215(root){
  for(let i of [2,6,10])box3(tower,0,i,2.94-i*.065,.62,1,.12,blue);
  for(let s of [-1,1])house(dry(147.14214+s*.0014,43.49063,2.3),6,8,white).rotation.y=.32;
  staticLights35.push(lantern35(tower,0,15.4,1.91,0xfff6d5,.36));
- beaches215(root,a);
+ beach231=new THREE.Group();root.add(beach231);beaches215(beach231,beach231);
  compactCommercial91(a)
 }
 function beaches215(root,a){
+ const sand231=new THREE.Group();root.add(sand231);a=sand231;
  function shore(lon,lat){
   let p=shore23(lon,lat,0),ang=Math.atan2(shore14(p.x,p.y+.9)-shore14(p.x,p.y-.9),shore14(p.x+.9,p.y)-shore14(p.x-.9,p.y));
   return (u,d)=>{
@@ -13645,6 +13886,7 @@ function beaches215(root,a){
  }
  for(let [lon,lat,span] of [[147.53298521886254,42.98749473909905,2.3],[147.327,42.981,.72],[147.2292696948317,43.44003326425056,0]]){
   let loc=shore(lon,lat);
+  if(span)sun230(a,loc,span>1?6:7);
   if(span)for(let s of [-1,1]){
    let p=loc(s*span,.61),g=group23(a,p,roadTerrainY200(p.x,p.y)),q=loc(s*span+.3,.61);
    g.rotation.y=-bearing3(p,q);bar3(g,[0,-.6,0],[0,3.94,0],.06,0xeeeeec);
@@ -13662,22 +13904,19 @@ function beaches215(root,a){
    g.userData.x=g.position.x;life215.push([g,.28,i,true])
   }
  }
+ let beachIndex230=0;
  for(let [lon,lat] of [[147.09197585304025,43.290231678106856],[147.15766053439188,43.276705003403514],[147.2824631392631,43.07795531171374],[147.32482620035753,43.00449521836247],[147.35688193193417,42.91316660480748],[147.52854347338206,42.84812026710525]]){
-  let loc=shore(lon,lat);
+  let loc=shore(lon,lat),idx=beachIndex230++;sun230(a,loc,idx);
   for(let j=0;j<5;j++){
    let p=loc((j-2)*.48,-.66-(j%3)*.38);
    if(!isWater3(p)||ports.some(q=>dist(p,q)<1.2)){
    for(let n=1;n<9;n++){p=loc((j-2)*.48,-1.2-(j%3)*.3-n*.32);if(isWater3(p)&&ports.every(q=>dist(p,q)>1.25))break}
   }
   if(!isWater3(p)||ports.some(q=>dist(p,q)<1.2))continue;
-   let g=group23(root,p,.13);g.rotation.y=j*1.31;
-   oval3(g,0,.13,0,.38,.45,.36,0xc88b64);oval3(g,0,.4,0,.39,.25,.36,[0xe5e149,0xef5d28,0xcbeeff][j%3]);
-   oval3(g,0,-.07,.69,.64,.28,1.26,0x263b54);
-   for(let s of [-1,1])bar3(g,[s*.45,0,.61],[s*.83,.12,s*.73+.28],.12,0xcf986c);
-   addMesh3(g,new THREE.TorusGeometry(1.1,.04,4,22),0xc3e3e3,0,0,.4).rotation.x=1.57;
-   life215.push([g,.13,j,false])
+   bather230(root,p,idx,j)
   }
  }
+ compactCommercial91(sand231);
  let loc=shore(147.2505002359283,43.44679415340757),path=[];
  for(let k=-36;k<=36;k++){
   let p=loc(k*.083,.85);path.push(new THREE.Vector3(p.x*SX3,roadTerrainY200(p.x,p.y)+.03,p.y*SZ3))
@@ -14264,6 +14503,10 @@ function validate25(data){
  for(let k of ['collected','answered'])assert(list(p[k],t=>typeof t==='string'||num(t)));
  for(let k of ['passed','sailed','wreck','ferry','ferryFuel81','satelliteVisit1710'])if(k in p){assert(typeof p[k]==='boolean');out[k]=p[k]}
  for(let k of ['fuel','finePoints'])if(k in p){assert(num(p[k]));out[k]=p[k]}
+ if('kept230' in p){
+  const k=p.kept230;assert(dict(k)&&Number.isInteger(k.day)&&['today','stock'].every(key=>list(k[key],n=>Number.isInteger(n)&&n>=0&&n<=999)&&k[key].length<=fish.length));
+  out.kept230={day:k.day,today:k.today.slice(),stock:k.stock.slice()}
+ }
  if('light180' in p){assert(list(p.light180,i=>Number.isInteger(i)&&!!profile180[i]));out.light180=[...new Set(p.light180)]}
  if('achievements81' in p){assert(list(p.achievements81,text));out.achievements81=p.achievements81}
  for(let k of ['best','caught','salvage92','rescues110','records','extras','penaltyKeys81','tripBest81']){
@@ -14816,6 +15059,7 @@ function yield143(v,dt,reason){
 }
 const stepBase143=fleetStep35;
 fleetStep35=function(v,dt,field,rate){
+ if(v.jet231)return skiStep231(v,dt);
  if(v.ferryName91)return ferryMove147(v,dt);
  if(v.hunt||v.arrived91||v.docked91||!v.line?.length)return;
  if(v.pause143>0){v.pause143-=dt;return}
