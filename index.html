@@ -1845,7 +1845,7 @@ function bfs(start,end=-1,max=2,avoidPens=false,routeMask=null){let a=0,b=1;queu
 bfs(id(pt(147.51,43.19)))
 function snap(p){let i=id(p);if(prev[i]>=0)return xy(i);for(let r=1;r<150;r++)for(let j=0;j<8*r;j++){let k=id({x:p.x+r*Math.cos(j/r*.7854),y:p.y+r*Math.sin(j/r*.7854)});if(p.x+r*Math.cos(j/r*.7854)>1&&p.x+r*Math.cos(j/r*.7854)<W-2&&prev[k]>=0)return xy(k)}}
 const rampAudit130=[{"name":"Bridgewater Jetty/Boat Ramp","point":[147.2267572,-42.7404593],"pointSource":"LIST boat ramp","offsetM":6.5},{"name":"Old Beach/Jetty","point":[147.2642418,-42.7774935],"pointSource":"LIST boat ramp","offsetM":3.5,"id":5416,"az":260.2,"lengthM":26.4,"widthM":12.8,"side":1,"shoreDistances":[3.2,23.1],"ends":[[147.2642231,-42.7774591],[147.263905,-42.7774995]],"confidence":true},{"name":"Austins Ferry","point":[147.2565345,-42.7799399],"pointSource":"LIST boat ramp","offsetM":14.2,"id":4373,"az":58.7,"lengthM":25.4,"widthM":2.4,"side":1,"shoreDistances":[0.5,25.9],"ends":[[147.256577,-42.7799547],[147.2568429,-42.7798359]],"confidence":true},{"name":"Montrose Bay","point":[147.2687532,-42.8203222],"pointSource":"LIST boat ramp","offsetM":14.6},{"name":"Prince of Wales","point":[147.2978471,-42.8295854],"pointSource":"LIST boat ramp","offsetM":10.4},{"name":"Geilston Bay","point":[147.3449622,-42.8379727],"pointSource":"LIST boat ramp","offsetM":24.3,"id":916,"az":293.8,"lengthM":44.3,"widthM":2.4,"side":-1,"shoreDistances":[1.7,33.8],"ends":[[147.3449963,-42.8382189],[147.3444995,-42.838058]],"confidence":true},{"name":"Rosny / Pontoon","point":[147.3652626,-42.8707583],"pointSource":"LIST boat ramp","offsetM":12.1,"id":4226,"az":98.4,"lengthM":26.5,"widthM":2.2,"side":-1,"shoreDistances":[5.2,18.3],"ends":[[147.3652762,-42.8707527],[147.3655977,-42.8707876]],"confidence":true},{"name":"Domain","point":[147.3386565,-42.8766214],"pointSource":"LIST boat ramp","offsetM":4.3,"id":6330,"az":64.7,"lengthM":38.4,"widthM":2.5,"side":1,"shoreDistances":[7.4,17.3],"ends":[[147.3386118,-42.8766592],[147.3390372,-42.876512]],"confidence":true},{"name":"Dorans Road","point":[147.4746047,-42.9184567],"pointSource":"LIST boat ramp","offsetM":19.4,"id":4548,"az":327.6,"lengthM":21.6,"widthM":2.5,"side":1,"shoreDistances":[0.4,18.4],"ends":[[147.4746629,-42.9184247],[147.4745208,-42.9182605]],"confidence":true},{"name":"Kingston Beach","point":[147.3254677,-42.9845003],"pointSource":"LIST boat ramp","offsetM":14.9},{"name":"Opossum Bay","point":[147.400132,-42.9926028],"pointSource":"LIST boat ramp","offsetM":12.2,"id":2658,"az":355.7,"lengthM":75.6,"widthM":12.3,"side":-1,"shoreDistances":[2.4,48.5],"ends":[[147.4000881,-42.9926933],[147.4000184,-42.992016]],"confidence":true},{"name":"Dru Point, Margate","point":[147.2793828,-43.0276084],"pointSource":"LIST boat ramp","offsetM":7.5,"id":6210,"az":136.7,"lengthM":28.3,"widthM":2.4,"side":-1,"shoreDistances":[0.8,25.7],"ends":[[147.2794815,-43.0275999],[147.2797202,-43.0277852]],"confidence":true},{"name":"South Arm","point":[147.4130197,-43.0278588],"pointSource":"LIST boat ramp","offsetM":17.0,"id":8053,"az":318.5,"lengthM":37.5,"widthM":8.0,"side":-1,"shoreDistances":[5.2,26.0],"ends":[[147.4129345,-43.0279169],[147.412629,-43.0276645]],"confidence":true},{"name":"Huonville","point":[147.0509276,-43.0354555],"pointSource":"LIST boat ramp","offsetM":4.2,"id":1420,"az":323.2,"lengthM":18.4,"widthM":14.2,"side":1,"shoreDistances":[3.3,6.1],"ends":[[147.051103,-43.0354977],[147.0512382,-43.0356297]],"confidence":false},{"name":"Howden","point":[147.2986972,-43.0373562],"pointSource":"LIST boat ramp","offsetM":6.4},{"name":"Tinderbox","point":[147.3304153,-43.0578956],"pointSource":"LIST boat ramp","offsetM":4.8,"id":5584,"az":241.0,"lengthM":16.9,"widthM":4.9,"side":-1,"shoreDistances":[9.7,25.7],"ends":[[147.3303674,-43.0579584],[147.3301856,-43.058032]],"confidence":true},{"name":"Dennes Point","point":[147.3496349,-43.0689955],"pointSource":"LIST boat ramp","offsetM":11.0},{"name":"Cradoc","point":[147.023304,-43.0897869],"pointSource":"LIST boat ramp","offsetM":22.1,"id":231,"az":328.3,"lengthM":6.8,"widthM":3.4,"side":1,"shoreDistances":[1.8,4.3],"ends":[[147.023287,-43.0897046],[147.023331,-43.0897566]],"confidence":false},{"name":"Franklin","point":[147.0115981,-43.0908729],"pointSource":"LIST boat ramp","offsetM":3.0,"id":4221,"az":165.5,"lengthM":22.6,"widthM":12.4,"side":1,"shoreDistances":[7.6,10.3],"ends":[[147.0115306,-43.0908542],[147.0116001,-43.0910507]],"confidence":false},{"name":"Barnes Bay","point":[147.3581161,-43.1230614],"pointSource":"LIST boat ramp","offsetM":38.3,"id":4070,"az":217.4,"lengthM":28.6,"widthM":2.4,"side":-1,"shoreDistances":[3.8,24.6],"ends":[[147.3580824,-43.1233573],[147.3578688,-43.1235613]],"confidence":true},{"name":"Trial Bay / Pontoon","point":[147.254931,-43.1316799],"pointSource":"LIST boat ramp","offsetM":3.4,"id":5634,"az":157.4,"lengthM":29.6,"widthM":2.3,"side":-1,"shoreDistances":[2.0,24.7],"ends":[[147.2549695,-43.131657],[147.2551099,-43.1319028]],"confidence":true},{"name":"Cygnet","point":[147.0830337,-43.1781458],"pointSource":"LIST boat ramp","offsetM":7.4,"id":456,"az":32.0,"lengthM":16.1,"widthM":2.0,"side":1,"shoreDistances":[6.7,8.5],"ends":[[147.0831234,-43.1782517],[147.0832288,-43.1781287]],"confidence":false},{"name":"Great Bay (Bruny Island)","point":[147.383566,-43.198573],"pointSource":"original chart","offsetM":null},{"name":"Deep Bay","point":[147.1073299,-43.2067641],"pointSource":"LIST boat ramp","offsetM":7.0,"id":4111,"az":148.89999999999998,"lengthM":25.3,"widthM":6.6,"side":1,"shoreDistances":[0.1,5.9],"ends":[[147.1074205,-43.206959],[147.1072594,-43.2067642]],"confidence":false},{"name":"Middleton / Breakwater","point":[147.2581089,-43.2325147],"pointSource":"LIST boat ramp","offsetM":3.8,"id":3816,"az":96.80000000000001,"lengthM":27.5,"widthM":2.4,"side":-1,"shoreDistances":[1.0,2.7],"ends":[[147.2584532,-43.2324605],[147.258116,-43.2324313]],"confidence":false},{"name":"Gordon","point":[147.2421739,-43.2681039],"pointSource":"LIST boat ramp","offsetM":36.2,"id":5865,"az":112.1,"lengthM":29.6,"widthM":1.8,"side":1,"shoreDistances":[2.9,17.7],"ends":[[147.242228,-43.2681705],[147.2425661,-43.2682703]],"confidence":true},{"name":"Charlotte Cove","point":[147.1452897,-43.271084],"pointSource":"LIST boat ramp","offsetM":2.0,"id":4516,"az":331.6,"lengthM":37.8,"widthM":3.9,"side":-1,"shoreDistances":[3.0,32.7],"ends":[[147.145218,-43.2710834],[147.1449962,-43.2707847]],"confidence":true},{"name":"Verona Sands","point":[147.1530339,-43.2758039],"pointSource":"LIST boat ramp","offsetM":19.6},{"name":"Surveyors Bay","point":[147.0913756,-43.2785601],"pointSource":"LIST boat ramp","offsetM":9.1,"id":3535,"az":31.0,"lengthM":20.9,"widthM":3.7,"side":-1,"shoreDistances":[4.3,16.6],"ends":[[147.0912746,-43.2785835],[147.0914077,-43.2784224]],"confidence":true},{"name":"Simpsons Bay","point":[147.301649,-43.2797559],"pointSource":"LIST boat ramp","offsetM":14.3},{"name":"Alonnah","point":[147.242116,-43.312675],"pointSource":"LIST boat ramp","offsetM":8.5},{"name":"Dover Launching Ramp","point":[147.022417,-43.318033],"pointSource":"MAST facility","offsetM":0},{"name":"Lunawanna","point":[147.2219266,-43.363512],"pointSource":"LIST boat ramp","offsetM":36.2,"id":3555,"az":19.0,"lengthM":19.8,"widthM":5.1,"side":-1,"shoreDistances":[2.4,6.0],"ends":[[147.2218333,-43.3633206],[147.2219129,-43.3631527]],"confidence":false},{"name":"Adventure Bay - East Cove Public Jetty and","point":[147.3534939,-43.3640346],"pointSource":"LIST boat ramp","offsetM":33.7,"id":818,"az":10.4,"lengthM":59.8,"widthM":3.7,"side":1,"shoreDistances":[16.0,37.0],"ends":[[147.3535473,-43.364114],[147.3536813,-43.3635853]],"confidence":true},{"name":"Adventure Bay / Jetty","point":[147.3502992,-43.3665641],"pointSource":"LIST boat ramp","offsetM":33.6,"id":6201,"az":276.5,"lengthM":26.4,"widthM":13.5,"side":1,"shoreDistances":[5.4,18.8],"ends":[[147.350265,-43.3665514],[147.3499411,-43.3665245]],"confidence":true}];
-const wharfShapes130=[{"id":1446,"name":"Woodbridge Jetty","ring":[[147.2417812,43.1596714],[147.2422643,43.1599029],[147.2422931,43.1598676],[147.2418035,43.1596471]]},{"id":3294,"name":"Constitution Dock jetty","ring":[[147.3342161,42.8819397],[147.3336061,42.8815439],[147.3335867,42.8815601],[147.3341967,42.8819559]]},{"id":1674,"name":"MONA ferry jetty","ring":[[147.2626449,42.8110716],[147.2626368,42.8110452],[147.2625254,42.811064],[147.2625286,42.8110745],[147.2621524,42.8111378],[147.2621573,42.8111536],[147.2625336,42.8110903],[147.2625581,42.8111695],[147.2626695,42.8111508]]},{"id":640,"name":"MONA landing","ring":[[147.2628416,42.8126117],[147.2628292,42.8125905],[147.2624157,42.8126057],[147.2624172,42.8126272]]},{"id":1243,"name":"Franklin Wharf jetty","ring":[[147.334673,42.8822225],[147.3350151,42.8819955],[147.334993,42.8819765],[147.335031,42.8819499],[147.3350838,42.8819464],[147.3351284,42.8819857],[147.3351409,42.8819791],[147.3350898,42.8819371],[147.3350273,42.8819394],[147.3349727,42.8819791],[147.3349688,42.8819764],[147.3346431,42.882198]]},{"id":1345,"name":"Marine Discovery Centre landing","ring":[[147.24169,43.1600051],[147.2416975,43.1599976],[147.241434,43.1598561],[147.2414265,43.1598636]]},{"id":2105,"name":"Brooke Street Pier","ring":[[147.3327465,42.8841465],[147.3327347,42.8841603],[147.3328984,42.8842358],[147.3328867,42.8842495],[147.3330975,42.8843469],[147.333134,42.8843042],[147.3329231,42.8842068],[147.3329101,42.8842221]]},{"id":3881,"name":"Sullivans Cove landing","ring":[[147.3344465,42.8817622],[147.3338324,42.8813611],[147.3338128,42.8813773],[147.334427,42.8817783]]}];
+const wharfShapes130=[{"id":1446,"name":"Woodbridge Discovery Centre pier","ring":[[147.2417812,43.1596714],[147.2422643,43.1599029],[147.2422931,43.1598676],[147.2418035,43.1596471]]},{"id":3294,"name":"Constitution Dock jetty","ring":[[147.3342161,42.8819397],[147.3336061,42.8815439],[147.3335867,42.8815601],[147.3341967,42.8819559]]},{"id":1674,"name":"MONA ferry jetty","ring":[[147.2626449,42.8110716],[147.2626368,42.8110452],[147.2625254,42.811064],[147.2625286,42.8110745],[147.2621524,42.8111378],[147.2621573,42.8111536],[147.2625336,42.8110903],[147.2625581,42.8111695],[147.2626695,42.8111508]]},{"id":640,"name":"MONA landing","ring":[[147.2628416,42.8126117],[147.2628292,42.8125905],[147.2624157,42.8126057],[147.2624172,42.8126272]]},{"id":1243,"name":"Franklin Wharf jetty","ring":[[147.334673,42.8822225],[147.3350151,42.8819955],[147.334993,42.8819765],[147.335031,42.8819499],[147.3350838,42.8819464],[147.3351284,42.8819857],[147.3351409,42.8819791],[147.3350898,42.8819371],[147.3350273,42.8819394],[147.3349727,42.8819791],[147.3349688,42.8819764],[147.3346431,42.882198]]},{"id":1345,"name":"Marine Discovery Centre landing","ring":[[147.24169,43.1600051],[147.2416975,43.1599976],[147.241434,43.1598561],[147.2414265,43.1598636]]},{"id":2105,"name":"Brooke Street Pier","ring":[[147.3327465,42.8841465],[147.3327347,42.8841603],[147.3328984,42.8842358],[147.3328867,42.8842495],[147.3330975,42.8843469],[147.333134,42.8843042],[147.3329231,42.8842068],[147.3329101,42.8842221]]},{"id":3881,"name":"Sullivans Cove landing","ring":[[147.3344465,42.8817622],[147.3338324,42.8813611],[147.3338128,42.8813773],[147.334427,42.8817783]]}];
 sites.push(['Huonville river bend',147.048125,43.03635,[24,28],0]);
 sites.push(['Pitt Water',147.5651582638659,42.802515824581754,[8,12,2,0],0]);
 ramps.push(['Woodbridge',147.24178,-43.15967],['Dodges Ferry',147.61272056662906,-42.85665123492074]);
@@ -4661,7 +4661,7 @@ function rampLayout40(i){
  let l={...best,i,lanes,type,len,arr,width,dockX:best.side*(1.62+width/2+.25),start:-best.back-2,end:Math.max(7.5,len-best.back*.45)+(dru?8.8:0),deckY:type==='pontoon'?.42:type==='concrete'?.62:.68};
  l.mappedBearing=survey?.az??null;l.audit130=survey;
  l.headWidth130=survey?.widthM>6&&survey?.lengthM>20&&l.end>=9?clamp3(survey.widthM*.32,l.width+1.0,5.2):0;
- if(i===35)Object.assign(l,{heading:.48,start:-27,end:20,width:2.35,dockX:3.15,arr:'side',headWidth130:0});
+ if(i===35)Object.assign(l,{heading:.48,type:"concrete",start:-27,end:20,width:2.35,dockX:3.15,arr:'side',headWidth130:0});
  if(i===15)Object.assign(l,{end:6.8,width:1.55,dockX:-2.75,arr:'side',headWidth130:0});
  if(i===33)Object.assign(l,{lanes:2,arr:'side',end:24,headWidth130:4.2});
  if(i===9)Object.assign(l,{type:'concrete',arr:'landing',width:1.8,dockX:2.8,start:-20,end:3,deckY:.48,headWidth130:0});
@@ -4684,7 +4684,7 @@ function castOff40(){
  if(!engineOn36){helmMsg('Start engine [I] before casting off.',4);return false;}
  moored40=false;berthCam40=false;launchAssist44={layout:berth40,t:0,origin:currentBoat3()};helmMsg('Lines released • ease away at idle.',4);log('Cast off from '+(ports[berth40?.i]?.n||ports[departure].n)+'.');syncHelmControls3();return true;
 }
-function launchLabel40(){return berth40?.i===13?'ramp':berth40?.type==='pontoon'?'pontoon':berth40?.type==='concrete'?'walkway':berth40?.type==='landing'?'landing':'jetty'}
+function launchLabel40(){return berth40?.i===35?"jetty":berth40?.i===13?'ramp':berth40?.type==='pontoon'?'pontoon':berth40?.type==='concrete'?'walkway':berth40?.type==='landing'?'landing':'jetty'}
 function ropeView40(g){
  let s=g.userData.spec,group=new THREE.Group();group.name='Mooring lines';g.add(group);
  g.userData.mooring40=group;
@@ -12015,6 +12015,8 @@ function makeLandmarks130(root){
     box3(g,j*.83,1.13,k*1.916,.62,.86,.04,0x244957);box3(g,j*.83,1.13,k*1.94,.04,.86,.035,0xbbc9c2);
    }
    box3(g,2.455,1.06,0,.06,1.66,1.12,0x4b6468);
+   box3(g,2.93,-.095,0,.93,.23,1.46,0xb7bab2);
+   box3(g,3.49,(.63-ground)/2-.06,.16,.64,ground-.63+.12,1.24,0x999d98);
    box3(g,0,.07,2.34,5.4,.25,.55,0xb0a18a);
    for(let k=0;k<6;k++){box3(g,-2.5+k,.55,2.54,.055,.77,.055,0xbdbdb2)}
    bar3(g,[-2.5,.91,2.55],[2.5,.91,2.55],.045,0xc2c5ba);
@@ -12061,6 +12063,14 @@ function wharves130(){
  if(wharfCache130)return wharfCache130;
  return wharfCache130=wharfShapes130.map(s=>{
   let ring=s.ring.map(([lon,lat])=>world3(pt(lon,lat)));
+  if(s.id===1446){
+   // The narrow finger begins at the Discovery Centre's east door.
+   const site=landmarks130.find(b=>b.kind==='discovery');
+   const [cx,cz]=world3(shoreLandmarkPoint130(site));
+   ring=[[0,-.59],[16,-.59],[16,.59],[0,.59]].map(([f,w])=>[
+    cx+2.67*Math.cos(.20)+f*Math.cos(.48)-w*Math.sin(.48),
+    cz+2.67*Math.sin(.20)+f*Math.sin(.48)+w*Math.cos(.48)]);
+  }
   let x=ring.reduce((n,p)=>n+p[0],0)/ring.length,z=ring.reduce((n,p)=>n+p[1],0)/ring.length;
   let radius=Math.max(...ring.map(p=>Math.hypot(p[0]-x,p[1]-z)));
   return {...s,ring,x,z,radius};
@@ -13004,8 +13014,8 @@ function kingstonGroyne201(g,l){
 function pier215(g,l){
  const t=l.i===15;
  rampSurface40(g,l,t?.1:-1.5,3.65);
- jettyDeck40(g,l,l.dockX,l.start,l.end);
  if(t){
+  jettyDeck40(g,l,l.dockX,l.start,l.end);
   jettyDeck40(g,{...l,width:4},-4.2,5.17,6.82);
   for(let f of [14,27,40])for(let s of [-1,1]){
    let c=s===1?0xd73529:0x00a867;
@@ -13015,11 +13025,35 @@ function pier215(g,l){
    else addMesh3(g,new THREE.ConeGeometry(.45,.83,7),c,s*5,3.81,-f)
   }
  }else{
-  jettyDeck40(g,{...l,width:4.75},4.45,4,20);
+  // A single poured deck, with a wider outer berth on the southern edge.
+  const y=l.deckY,left=l.dockX-l.width/2,right=l.dockX+l.width/2,outer=right+2.4;
+  const outline=new THREE.Shape();
+  outline.moveTo(left,l.start);outline.lineTo(right,l.start);outline.lineTo(right,4);
+  outline.lineTo(outer,4);outline.lineTo(outer,l.end);outline.lineTo(left,l.end);outline.closePath();
+  const slab=addMesh3(g,new THREE.ExtrudeGeometry(outline,{depth:.43,bevelEnabled:false}),0xc7c8c2,0,y-.43,0);
+  slab.rotation.x=-Math.PI/2;slab.name='Woodbridge • continuous concrete deck';
+  for(let f=-24;f<=20;f+=4){
+   for(let side of [-1,1]){
+    const edge=side<0?left:f>=4?outer:right;
+    box3(g,edge-side*.24,-1.15,-f+.24,.34,2.82,.36,0x858982);
+    if(f>=4){
+     box3(g,edge+side*.035,.13,-f+.26,.12,1.16,.32,0x343e40);
+     cleat32(g,edge-side*.32,y+.018,-f+.36)
+    }
+   }
+  }
+  // Low side platforms immediately seaward of the rock apron.
+  for(const [x,f,w,len] of pierBoxes25[35].slice(1)){
+   const side=Math.sign(x-l.dockX);
+   box3(g,x,.235,-f,w,.28,len,0xbcbeb8);
+   box3(g,x-side*.94,.45,-f,.42,.16,len,0xdedfd9);
+   for(const k of [-1,1])box3(g,x+side*.98,-.47,-f+k*.9,.23,1.9,.23,0x798080);
+   cleat32(g,x+side*.76,.38,-f)
+  }
   let a=new THREE.Group();a.position.set(3.5,l.deckY-1.1,-14);a.rotation.y=Math.PI;g.add(a);anglers215(a,2);
   for(let i=0;i<22;i++){
-   let x=l.dockX+1.48*Math.sin(3.7*i);
-   addMesh3(g,new THREE.DodecahedronGeometry(.86+.42*rand31(i,2,13)),0x827969,x,-.31,25-i*.48)
+   let x=l.dockX+(i%2?1:-1)*(1.32+.25*rand31(i,1,31));
+   addMesh3(g,new THREE.DodecahedronGeometry(.86+.42*rand31(i,2,13)),0x827969,x,-.31,25-i*.48).scale.y=.73
   }
  }
 }
@@ -13483,7 +13517,7 @@ function dashUpdate24(t,dep,deg){
 
 // Pier footprints in metres, relative to the launch berth (starboard, forward, beam, length).
 const gordonLanes181=[[-.05,-20.75,3.24,18.5],[-3.4,-20.75,3.24,18.5]];
-const pierBoxes25={15:[...[14,27,40].flatMap(f=>[-5,5].map(x=>[x,f,.42,.42])),[-4.2,6,4,1.65]],35:[[4.8,12,4,16]],9:[[7.7,-5,4.8,34.2]],13:[[-19,-13,2.5,19],[-22.1,-9.2,3,8]],25:[[12,-4,6.8,54],[-9,-17.5,6,20],[-9,-5.25,3.8,39.5],[-16.45,12.6,11.1,3.8],[-6.05,5.5,2.1,11],[-19,-19,4.4,22]],30:[[2.82,12.75,1.9,10.5],[25,21,46,6]]};
+const pierBoxes25={15:[...[14,27,40].flatMap(f=>[-5,5].map(x=>[x,f,.42,.42])),[-4.2,6,4,1.65]],35:[[5.525,12,2.4,16],[.825,-13.6,2.3,2.2],[5.475,-13.6,2.3,2.2]],9:[[7.7,-5,4.8,34.2]],13:[[-19,-13,2.5,19],[-22.1,-9.2,3,8]],25:[[12,-4,6.8,54],[-9,-17.5,6,20],[-9,-5.25,3.8,39.5],[-16.45,12.6,11.1,3.8],[-6.05,5.5,2.1,11],[-19,-19,4.4,22]],30:[[2.82,12.75,1.9,10.5],[25,21,46,6]]};
 // Gordon. Positive f runs seaward, positive x towards the breakwater.
 function gordon181(g,l){
  const dark=0x253238,concrete=0xd8d8cd,yellow=0xe3bf51,iron=0x727e81;
@@ -13670,10 +13704,10 @@ function huonChart183(c,X,Y,mini){
 
 function pierChart25(c,X,Y,mini){huonChart183(c,X,Y,mini);
  c.save();c.strokeStyle='#463d31';c.lineWidth=mini?1:2;c.fillStyle='#e4c995';
- for(let i of [9,25,30]){
+ for(let i of [9,25,30,35]){
   let l=rampLayout40(i),pt=(x,f)=>localRampPoint40(l.spawn,l.heading,x,f);
   for(let [x,f,w,h] of [[l.dockX,(l.start+l.end)/2,l.width,l.end-l.start],...pierBoxes25[i],...(i===25?gordonLanes181:[])]){
-   c.fillStyle=i===9&&x>5?'#858881':i===30?'#e4c995':x===12?'#77766f':x===-19?'#908576':w===3.24?'#b1bcc1':x>0?'#c89664':'#f5eee0';
+   c.fillStyle=i===35?'#c7c8c2':i===9&&x>5?'#858881':i===30?'#e4c995':x===12?'#77766f':x===-19?'#908576':w===3.24?'#b1bcc1':x>0?'#c89664':'#f5eee0';
    c.beginPath();for(let [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){let p=pt(x+w*u/2,f+h*v/2);c.lineTo(X(p),Y(p))}
    c.closePath();c.stroke();c.fill()
   }
