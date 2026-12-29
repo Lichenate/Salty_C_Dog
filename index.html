@@ -2764,6 +2764,9 @@ function addRampGear(z){
  d.close();panel();flashTrip('Safety kit upgraded • '+waterNames[z]);
 }
 
+function campActive222(){
+ return live&&!readOnly&&!training78&&mi===33&&!completed&&dist(boat,marks[14])<4
+}
 function mapAction(){
 if(training78){for(let id of ['rampGear','fishSpot']){let x=$(id);if(x)x.hidden=true}return}
 let gear=$('rampGear')
@@ -2780,12 +2783,16 @@ if(!readOnly&&special(mi)&&!completed&&mi!==27){
 let n=readOnly?-1:marks.findIndex(p=>dist(p,boat)<4)
 if(mi===37&&!completed){el.dataset.index='bridges';el.hidden=true;el.onclick=null;return}
 if(mi===13&&!completed&&(trip81.lobsterAttempt||(closed(19)&&dist(boat,marks[8])<4))){el.dataset.index='report';el.hidden=false;el.textContent='Submit lobster report [E]';el.onclick=reportLobster81;return}
+if(n===14&&!campActive222()){
+ el.hidden=true;el.dataset.index='campInactive';el.onclick=null;el.textContent='';el.title='';el.disabled=false;return
+}
 if((n===11||n===12)&&!watchActive178(n)){
  el.hidden=true;el.dataset.index='reserve178';el.onclick=null;el.textContent='';return
 }
 if(el.dataset.index==String(n))return
 el.dataset.index=n;el.hidden=n<0
-if(n>=0){el.textContent=(n===14?'Set up camp':sites[n][4]===3?'Call Fishwatch':'Fish here')+' [E] • '+marks[n].n;el.onclick=()=>{if(!helmReady3()){helmMsg('Fish from a stopped boat • idle, neutral, then coast until below 0.65 kn.',4);return}if(dist(boat,marks[n])<4)tackle(n)}}
+if(n===14){el.textContent='Set up camp [E] • Snake Island';el.onclick=()=>tackle(14);return}
+if(n>=0){el.textContent=(sites[n][4]===3?'Call Fishwatch':'Fish here')+' [E] • '+marks[n].n;el.onclick=()=>{if(!helmReady3()){helmMsg('Fish from a stopped boat • idle, neutral, then coast until below 0.65 kn.',4);return}if(dist(boat,marks[n])<4)tackle(n)}}
 }
 function createSea(){view3=false;app.innerHTML='<div id=sea><div class=pane><canvas id=chart></canvas><button id=fishSpot class=cta hidden></button><div class=tools>'+btn('−','zoom(.64)')+btn('+','zoom(1.6)')+btn('Overview','zoom(0)')+'</div><div class=bottom><div id=watchHUD hidden style="font:bold 12px monospace;margin-bottom:4px"></div><div id=fuelHUD></div><span id=status></span></div>'+deckHTML92()+instrumentHTML93()+'</div><aside id=side></aside></div>';cv=$('chart');cv.onclick=tap;if(!readOnly){helm();addViewButtons32();installHelmUI();if(training78){cv.parentNode.classList.add('training1318');for(const id of ['fishDeckToggle92','instrumentToggle93']){const el=$(id);if(el)el.hidden=true;}}}else {$('fishDeckToggle92').hidden=true;}z=readOnly?1:4.5;panel();if(!readOnly)defaultHelm();draw(performance.now());window.scrollTo(0,0)}
 function zoom(v){z=v?Math.max(1,Math.min(bridgeNear711(boat,95)?40:14,z*v)):1}
@@ -3168,7 +3175,7 @@ function complete(c=null){if(route192(mi)&&!(mi===51?trip81.coffee192:trip81.cou
   missionCatch=c
  }
  completed=true;dest=safeRampTarget93(ports[departure]);earn(250);log('Well done, '+(playerName76()||'skipper')+'. '+returnNote());panel()}
-function tackle(n){if(n===14)return mi===33&&!completed?camp():log("Camping site • Snake Island");focus=n;panel();let [name,,,pool,zone]=sites[n];if(zone==3)return watch23(n)
+function tackle(n){if(n===14)return campActive222()&&helmReady3()?camp():undefined;focus=n;panel();let [name,,,pool,zone]=sites[n];if(zone==3)return watch23(n)
 let list=pool.filter(i=>i!=0&&i!=18&&!(zone==0&&shark(i)))
 pop(name,'<p>'+(zone==0?'Shark refuge • no targeting sharks, skates or rays except elephantfish.':zone==1?'Open water • offshore survey':'Rocky reef • ring fishing and dive survey')+'</p><small>Pick a target. Bycatch is possible. Sand flathead are closed throughout this map.</small>'+list.sort((a,b)=>(b===job[3])-(a===job[3])).map(i=>btn((job[3]==i&&n==spot?'★ ':'')+fish[i][0]+' · '+tackleName(i)+(closed(i)?' • CLOSED':[19,20].includes(i)&&!pack.has(i===19?14:15)?' • Licence & gauge missing':''),'cast('+i+')','answer '+(job[3]==i&&n==spot?'mint':''))).join('')+back(),'TACKLE BOX')}
 let target,hooked,meter,misses,phase,aim,pointer,fi,size,why,sex,eggs,lastCorrect=false,missTarget=0
@@ -4661,7 +4668,7 @@ function rampLayout40(i){
  let l={...best,i,lanes,type,len,arr,width,dockX:best.side*(1.62+width/2+.25),start:-best.back-2,end:Math.max(7.5,len-best.back*.45)+(dru?8.8:0),deckY:type==='pontoon'?.42:type==='concrete'?.62:.68};
  l.mappedBearing=survey?.az??null;l.audit130=survey;
  l.headWidth130=survey?.widthM>6&&survey?.lengthM>20&&l.end>=9?clamp3(survey.widthM*.32,l.width+1.0,5.2):0;
- if(i===35)Object.assign(l,{heading:.48,type:"concrete",start:-27,end:20,width:2.35,dockX:3.15,arr:'side',headWidth130:0});
+ if(i===35)Object.assign(l,{heading:.48,type:"concrete",deckY:1.45,start:-27,end:20,width:2.35,dockX:3.15,arr:'side',headWidth130:0});
  if(i===15)Object.assign(l,{end:6.8,width:1.55,dockX:-2.75,arr:'side',headWidth130:0});
  if(i===33)Object.assign(l,{lanes:2,arr:'side',end:24,headWidth130:4.2});
  if(i===9)Object.assign(l,{type:'concrete',arr:'landing',width:1.8,dockX:2.8,start:-20,end:3,deckY:.48,headWidth130:0});
@@ -12058,11 +12065,49 @@ const extraPiers15=[
 for(let [name,x,y,w,l] of extraPiers15){
  wharfShapes130.push({name,ring:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[146.99+(x+i*w/2)/800,42.71+(y+j*l/2)/1000])})
 }
+// Private commercial wharf. Both traffic and player collision follow the T outline.
+const private224={p:pt(147.30171934346004,43.045048164348024),a:2.36,
+ outline:[[-2.5,-17],[2.5,-17],[2.5,61],[14,61],[14,69],[-14,69],[-14,61],[-2.5,61]]};
+const flag224=pt(147.2535365415482,43.105020338111046);
+wharfShapes130.push({name:'Private commercial jetty',commercial224:true,ring:[]});
+function privateJetty224(root){
+ const {p,a,outline}=private224,g=group23(root,p);g.rotation.y=-a-Math.PI/2;
+ g.name='Commercial jetty • no public access';
+ const shape=new THREE.Shape(),y=1.94;
+ outline.forEach(([x,f],i)=>shape[i?'lineTo':'moveTo'](x,f));shape.closePath();
+ const slab=addMesh3(g,new THREE.ExtrudeGeometry(shape,{depth:.53,bevelEnabled:false}),0xc6c4ba,0,y-.53,0);
+ slab.rotation.x=-Math.PI/2;
+ for(const side of [-1,1]){
+  for(let f=5;f<61;f+=6)box3(g,side*1.96,-1,-f,.58,4.9,.58,0x898e8c);
+  box3(g,side*2.34,y+.095,-22,.28,.19,78,0xe0dfd4);
+  for(let f=-14;f<61;f+=3)box3(g,side*2.34,y+.59,-f,.085,1.1,.085,0x727d7d);
+  for(let h of [.6,1.12])box3(g,side*2.34,y+h,-22,.09,.075,78,0x9da8a5);
+  if(side===1)for(let f of [62,68])for(let x=-12;x<=12;x+=4)box3(g,x,-1,-f,.68,4.9,.68,0x858a87);
+  for(let x of [3,8,13]){
+   box3(g,x*side,.77,-69.17,.68,2.46,.43,0x2b3437);
+   box3(g,x*side,y+.08,-68.22,.72,.16,.61,0x434b4d);
+   bar3(g,[x*side,y,-68.22],[x*side,y+.52,-68.22],.18,0xdca642);
+   box3(g,x*side,y+.54,-68.22,.61,.11,.44,0xe5ab38)
+  }
+  box3(g,side*2.15,y+1,1,.18,2.15,.18,0x40494a);
+  for(let i=0;i<10;i++)box3(g,side*(.1+.21*i),y+.94,1,.045,1.88,.05,0x646f73);
+  for(let h of [.12,1.84])box3(g,side*1.08,y+h,1,2.15,.09,.1,0x536268)
+ }
+ landmarkSign130(g,'NO PUBLIC ACCESS',0,y+1,.91,3.48,.8,Math.PI);
+ landmarkSign130(g,'PRIVATE WHARF',0,y-.25,-69.04,3.1,.48,Math.PI);
+ for(let x of [-11,-8.8]){
+  box3(g,x,y+.12,-64,2,.24,2,0x5b6868);
+  addMesh3(g,new THREE.CylinderGeometry(.81,.81,1.38,16),0x99b8b2,x,y+.93,-64);
+  box3(g,x,y+1.66,-64,.55,.12,.55,0x516d6c)
+ }
+ compactCommercial91(g)
+}
 let wharfCache130=null;
 function wharves130(){
  if(wharfCache130)return wharfCache130;
  return wharfCache130=wharfShapes130.map(s=>{
   let ring=s.ring.map(([lon,lat])=>world3(pt(lon,lat)));
+  if(s.commercial224)ring=private224.outline.map(([x,f])=>world3(localRampPoint40(private224.p,private224.a,x,f)));
   if(s.id===1446){
    // The narrow finger begins at the Discovery Centre's east door.
    const site=landmarks130.find(b=>b.kind==='discovery');
@@ -12078,6 +12123,7 @@ function wharves130(){
 }
 function wharfScene130(root){
  for(let l of wharves130()){
+  if(l.commercial224){privateJetty224(root);continue}
   const g=new THREE.Group();g.name=l.name;root.add(g);g.position.set(l.x,0,l.z);
   let shape=new THREE.Shape(),ring=l.ring;
   ring.forEach(([x,z],i)=>shape[i?'lineTo':'moveTo'](x-l.x,-(z-l.z)));shape.closePath();
@@ -12839,7 +12885,7 @@ const sites201=[
  ['Cornelian Bay Cemetery',147.32144188626972,42.8489371962093,40],
  ['Government House',147.3338795397614,42.867369204284714,25]
 ].map(([n,lon,lat,r])=>({n,p:pt(lon,lat),r}));
-function sceneryReserve201(x,y,m=0){if(onWest219(x,y)||Math.hypot(x-416.2,y-126.1)<7.1||x>=436&&x<=455&&Math.abs(y-89.35+(x-436)*4.15/19)<.82)return true;return sites201.some(s=>Math.hypot((x-s.p.x)*SX3,(y-s.p.y)*SZ3)<s.r+m)}
+function sceneryReserve201(x,y,m=0){if(Math.hypot((x-210.82923)*SX3,(y-395.02034)*SZ3)<7+m||Math.hypot((x-249.37547)*SX3,(y-335.04816)*SZ3)<19+m)return true;if(onWest219(x,y)||Math.hypot(x-416.2,y-126.1)<7.1||x>=436&&x<=455&&Math.abs(y-89.35+(x-436)*4.15/19)<.82)return true;return sites201.some(s=>Math.hypot((x-s.p.x)*SX3,(y-s.p.y)*SZ3)<s.r+m)}
 function localLand201(p,dx,dz){return {x:p.x+dx/SX3,y:p.y+dz/SZ3}}
 function buildingBase201(g,p,x,z,w,l){
  const corners=[[-1,-1],[-1,1],[1,-1],[1,1]].map(([a,b])=>localLand201(p,x+a*w/2,z+b*l/2));
@@ -13032,12 +13078,17 @@ function pier215(g,l){
   outline.lineTo(outer,4);outline.lineTo(outer,l.end);outline.lineTo(left,l.end);outline.closePath();
   const slab=addMesh3(g,new THREE.ExtrudeGeometry(outline,{depth:.43,bevelEnabled:false}),0xc7c8c2,0,y-.43,0);
   slab.rotation.x=-Math.PI/2;slab.name='Woodbridge • continuous concrete deck';
+  const run=8,shore=localRampPoint40(l.spawn,l.heading,l.dockX,l.start-run);
+  const bank=Math.max(.3,elevation3(shore.x,shore.y)+.06),rise=y-bank;
+  const approach=box3(g,l.dockX,(bank+y)/2-.19,-l.start+run/2,l.width,.38,Math.hypot(run,rise)+.07,0xc7c8c2);
+  approach.rotation.x=Math.atan2(rise,run);
+  box3(g,l.dockX,(y-1.5)/2,-l.start,l.width-.06,y+.7,.72,0x858982);
   for(let f=-24;f<=20;f+=4){
    for(let side of [-1,1]){
     const edge=side<0?left:f>=4?outer:right;
-    box3(g,edge-side*.24,-1.15,-f+.24,.34,2.82,.36,0x858982);
+    box3(g,edge-side*.24,(y-2.98)/2,-f+.24,.34,y+2.14,.36,0x858982);
     if(f>=4){
-     box3(g,edge+side*.035,.13,-f+.26,.12,1.16,.32,0x343e40);
+     box3(g,edge+side*.035,(y-.42)/2,-f+.26,.12,y+.42,.32,0x343e40);
      cleat32(g,edge-side*.32,y+.018,-f+.36)
     }
    }
@@ -13046,7 +13097,10 @@ function pier215(g,l){
   for(const [x,f,w,len] of pierBoxes25[35].slice(1)){
    const side=Math.sign(x-l.dockX);
    box3(g,x,.235,-f,w,.28,len,0xbcbeb8);
-   box3(g,x-side*.94,.45,-f,.42,.16,len,0xdedfd9);
+   for(let k=0;k<5;k++){
+    const h=(y-.375)*(5-k)/6;
+    box3(g,x-side*(w/2-.135-.27*k),.375+h/2,-f,.27,h,len-.14,0xc7c8c2)
+   }
    for(const k of [-1,1])box3(g,x+side*.98,-.47,-f+k*.9,.23,1.9,.23,0x798080);
    cleat32(g,x+side*.76,.38,-f)
   }
@@ -13120,6 +13174,13 @@ function coast215(root){
  for(let s of [-1,1])box3(flag,1.36,5.63+s*.405,0,2.72,.81,.048,s>0?0x101010:0xd12621);
  addMesh3(flag,new THREE.CylinderGeometry(.414,.414,.083,32),0xffcc00,1.36,5.63,0).rotation.x=1.571;
  flag.rotation.y=1.27;
+ const hill=land(flag224);hill.name='Australian Aboriginal flag';
+ hill.rotation.y=1.54;
+ bar3(hill,[0,-1,0],[0,12,0],.088,white);
+ const cloth=new THREE.Group();hill.add(cloth);cloth.position.y=10.65;cloth.scale.setScalar(1.23);
+ for(const sign of [-1,1])box3(cloth,1.72,sign*.43,0,3.44,.86,.046,sign>0?0x090908:0xd31a17);
+ addMesh3(cloth,new THREE.CylinderGeometry(.43,.43,.08,36),0xffce00,1.72,0,0).rotation.x=Math.PI/2;
+ for(const part of cloth.children)part.material=new THREE.MeshBasicMaterial({color:part.material.color});
  for(let p of oyster215){
   let g=group23(a,p);
   for(let i=-1;i<=1;i++){
